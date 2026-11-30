@@ -1268,3 +1268,98 @@ Este cálculo justifica el Teorema de Fubini que vamos a enunciar a continuació
         Es fácil ver que si $t\leq 0$ se cambiaría la integral de signo pero también cambiaría de signo de $vol(\Omega) - vol(\Omega_t)$ por lo que la fórmula seguirá siendo válida para valores negativos de $t$. Se deja como ejercicio formalizar el cálculo.
     \end{solucion}
 \end{ejemplo}
+
+\section{Teorema del Área para Superficies}
+\begin{teo}[Teorema del Área para Superficies]
+    Sean $S_1$ y $S_2$ abiertos relativamente compactos de sendas superficies compactas, $\phi: S_1 \to S_2$ una aplicación diferenciable y $h: S_1 \to \bb{R}$ una función. Entonces la siguiente función
+    \begin{gather*}
+        q\in S_2 \mapsto n(\phi, h) = \sum_{\phi(p)=q} h(p)
+    \end{gather*} 
+    está bien definida salvo en un conjunto de medida nula. Además
+    \begin{gather*}
+        h|Jac(\phi)| \text{ es integrable en $S_1$} \sii n(\phi, h) \text{ es integrable en $S_2$}
+    \end{gather*}
+    En tal caso
+    \begin{gather*}
+        \int_{S_1} j |Jac(\phi)| = \int_{S_2}n(\phi, h)
+    \end{gather*}
+    \begin{proof}
+        La demostración se basará en el Teorema de Sard del Análisis para $\bb{R}^3$.
+    \end{proof}
+\end{teo}
+
+\begin{ejemplo}\
+    \begin{enumerate}
+        \item Sea $S$ una superficie compacta, $N:S \to S^2$ una aplicación de Gauss. Supongamos que $N$ es inyectuva y que su curvatura de Gauss, $K_0$. Demostrar que
+        \begin{gather*}
+            \int_S K = 4\pi
+        \end{gather*}
+        \begin{solucion}
+            Lo primero que deberíamos hacer en estos casos es considerar algún caso que ya conozcamos. Pensamos pues en el caso de $S=S^2(a, R)$ con $R>0$ y $a\in \bb{R}^3$. Tenemos que 
+            \begin{gather*}
+                N(p) = \frac{p-a}{R}\quad \text{ inyectiva, }\qquad K_p=\frac{1}{R^2}>0
+            \end{gather*}
+            Por tanto tendremos
+            \begin{gather*}
+                \int_{S^2(a,R)} K = \frac{1}{R_2} Area(S^2(a, R)) = \frac{1}{R^2} 4\pi R^2 = 4\pi
+            \end{gather*}
+            Adaptando este ejemplo al enunciado del teorema que acabamos de estudiar tomamos 
+            \begin{gather*}
+                S_1 = S \qquad S_2 = S^2 \qquad
+                \phi = N : S \to S^2 \text{ diferenciable }\qquad h\equiv 1
+            \end{gather*}
+            Estudiamos 
+            \begin{gather*}
+                h|Jac(\phi)| = |Jac(\phi)| = |Jac(N)|
+            \end{gather*}
+            y sabemos que es integrable en $S$ ya que es continua en un compacto. Para seguir con el estudio tendremos que comprobar que se verifica
+            \begin{gather*}
+                \int_S |Jac(N)| = \int_{S^2} n(N,1)
+            \end{gather*}
+            Tomamos $p\in S$ y considerando $\{e_1, e_2\}$ base ortonormal de $T_pS$ dado por las curvaturas principales tendremos
+            \begin{gather*}
+                |Jac(N)|(p) = 
+                |(dN)_p(e_1)\wedge(dN)_p(e_2)| =
+                |\kappa_1(p)e_1 \wedge \kappa_2(p)e_2| = |K(p)| = |e_1 \wedge e_2| = |K(p)| = K(p)
+            \end{gather*}
+            Aunque podríamos haber pedido $K(p)\geq 0$ exigimos que sea $|Jac(N)|>0$ para todo $p\in S$ lo que nos dirá que $|det(dN)_p|>0$, es decir que la aplicación
+            \begin{gather*}
+                (dN)_p : T_pS \to T_pS=T_{N_p}S^2
+            \end{gather*}
+            es regular. Como $N:S\to S^2$ es un difeomorfismo local, tenemos que $N$ es abierta. Como es una aplicación de un compacto en un T2 continua, $N$ será cerrada, es decir
+            \begin{gather*}
+                N: S \to S^2 \text{ abierta y cerrado}
+            \end{gather*}
+            Como $N$ es inyectiva, abierta y cerrada y llega a un conexo su imagen será o el vacío o el total (es el total) por lo que será sobreyectiva. Todo esto nos lleva a concluir que 
+            \begin{gather*}
+                N \text{ es un difeomorfismo}
+            \end{gather*}
+            Tomamos $q\in S^2$ y, como $N$ es biyectiva tendremos
+            \begin{gather*}
+                n(N, 1)(q) = \sum_{N(p)=q} 1 = 1
+            \end{gather*}
+            ya que hay una única correspondencia $N(p)=q$.
+        \end{solucion}
+
+        \item Vamos a considerar $S\subset \bb{R}^3$ una superficie compacta y $N$ una aplicación de Gauss. Tomamos los siguientes elementos del Teorema del Área
+        \begin{gather*}
+            S_1 = S \qquad S_2 = S^2 \qquad \phi = N:S\to S^2 \qquad h = \chi_A
+        \end{gather*}
+        donde $A=\{p\in S : K(p)\geq 0\}$. El Teorema del Área nos dice que estudiemos $h|Jac(\phi)|$ y lo escribimos
+        \begin{gather*}
+            h|Jac(\phi)| = \chi_A |Jac(N)| = \chi_A|K|
+        \end{gather*}
+        y tenemos que es integrable ya que claramente está acotada. Tendríamos que
+        \begin{gather*}
+            \int_S \chi_a |K| = \int_{S^2} n(N, \chi_A)
+        \end{gather*}
+        y para un cierto $p\in S$ tendremos que 
+        \begin{gather*}
+            \chi_A(p)|K(p)| = \max\{0,K(p)\}=K^+(p)
+        \end{gather*}
+        por lo que 
+        \begin{gather*}
+            \int_S K^+ = \int_{S^2} n(N, \chi_A)
+        \end{gather*}
+    \end{enumerate}
+\end{ejemplo}
