@@ -691,7 +691,7 @@ y hemos llegado finalmente a que la integrabilidad y la integral de $f$ no depen
     \end{solucion}
 \end{ejemplo}
 
-\subsection{Teorema del Cambio de Variable para la Integral en Superficies}
+\subsection{Teorema de Cambio de Variable para la Integral en Superficies}
 \begin{teo}\label{teo:cambio_variable_integral_sup}
     Sea $\phi: S \to S'$ un difeomorfismo entre superficies y $f: S'\to \bb{R}$ una función. Entonces
     \begin{gather*}
@@ -1317,11 +1317,15 @@ Este cálculo justifica el Teorema de Fubini que vamos a enunciar a continuació
                 \int_S |Jac(N)| = \int_{S^2} n(N,1)
             \end{gather*}
             Tomamos $p\in S$ y considerando $\{e_1, e_2\}$ base ortonormal de $T_pS$ dado por las curvaturas principales tendremos
-            \begin{gather*}
-                |Jac(N)|(p) = 
+            \begin{align*}
+                |Jac(N)|(p) &= 
                 |(dN)_p(e_1)\wedge(dN)_p(e_2)| =
-                |\kappa_1(p)e_1 \wedge \kappa_2(p)e_2| = |K(p)| = |e_1 \wedge e_2| = |K(p)| = K(p)
-            \end{gather*}
+                |\kappa_1(p)e_1 \wedge \kappa_2(p)e_2| = 
+                |\kappa_1 \wedge \kappa_2|\ |K(p)| =\\
+                &=
+                |K(p)|\ |e_1 \wedge e_2| = 
+                |K(p)| = K(p)
+            \end{align*}
             Aunque podríamos haber pedido $K(p)\geq 0$ exigimos que sea $|Jac(N)|>0$ para todo $p\in S$ lo que nos dirá que $|det(dN)_p|>0$, es decir que la aplicación
             \begin{gather*}
                 (dN)_p : T_pS \to T_pS=T_{N_p}S^2
@@ -1361,5 +1365,123 @@ Este cálculo justifica el Teorema de Fubini que vamos a enunciar a continuació
         \begin{gather*}
             \int_S K^+ = \int_{S^2} n(N, \chi_A)
         \end{gather*}
+        Vamos a resolver ahora el siguiente ejercicio cuyo objetivo es seguir con este desarrollo:
+        \begin{ejercicio}
+            Ver que la aplicación
+            \begin{gather*}
+                N_{|_A}: A\to S^2
+            \end{gather*}
+            es sobreyectiva.
+            \begin{solucion}
+                Tomamos $a\in S^2$ y definimos la función $f: S \to \bb{R}$ dada por
+                \begin{gather*}
+                    f(p)=\langle p,a \rangle
+                \end{gather*}
+                que recordemos que lo que hace es medir la altura orientada. Como $f$ es una función continua cuyo dominio es un compacto tenemos que 
+                \begin{gather*}
+                    \exists p_0\in S \text{ donde $f$ alcanza su mínimo}
+                \end{gather*}
+                Tomamos un $v\in T_{p_0}S$ y por definición de vector tangente existirá una curva $\alpha:(-\veps, \veps)\to S$ diferenciable y tal que 
+                \begin{gather*}
+                    \alpha(0)=p_0 \qquad \alpha'(0)=v
+                \end{gather*} 
+                Definimos $h:(-\veps, \veps)\to \bb{R}$ dada por 
+                \begin{gather*}
+                    h(s) = f(\alpha(s)) = \langle \alpha(s), a \rangle
+                \end{gather*}
+                En $s=0$ se tiene que $f$ alcanza su mínimo (recordemos que $\alpha(0)=p_0$) por lo que $h$ alcanzará su mínimo en dicho punto. Analíticamente esto significa
+                \begin{gather*}
+                    h'(0)=0  \qquad h''(0)\geq 0
+                \end{gather*}
+                Buscamos ahora la interpretación geométrica por lo que vemos quiénes son estas derivadas.
+                \begin{gather*}
+                    h'(s) = \langle \alpha'(s), a \rangle \qquad h''(s) = \langle \alpha''(s), a \rangle
+                \end{gather*}
+                Al evaluar en $0$ llegamos a que
+                \begin{gather*}
+                    h'(0) = \langle \alpha'(0), a \rangle = \langle v, a \rangle = 0 \qquad \forall v \in T_{p_0}S
+                \end{gather*}
+                Esto geométricamente nos dice que $a\perp T_{p_0}S$, lo que además implica que 
+                \begin{gather*}
+                    a \perp T_{p_0}S \perp N_{p_0} 
+                \end{gather*}
+                es decir, $N_{p_0} = \pm a$. Para determinar su signo vamos a estudiar la segunda derivada
+                \begin{gather*}
+                    h''(0) = \langle \alpha''(0), a \rangle 
+                \end{gather*}
+                Si tuviésemos muy buena memoria podríamos seguir este cálculo pero como suponemos que no vamos a repetir un razonamiento que se hizo en Curvas y Superficies:\\
+                
+                Sabemos que $\langle N_{\alpha(s)}, \alpha'(s)\rangle = 0$ para todo $s\in (-\veps, \veps)$. Derivando obtenemos
+                \begin{gather*}
+                    \langle (dN)_{p_0}(v), v \rangle + \langle N_{p_0}, \alpha''(0)\rangle = 0
+                \end{gather*}
+                Reescribiendo esto sabiendo cuánto vale $N_{\alpha(a)}$
+                \begin{gather*}
+                    \langle (dN)_{p_0}(v), v \rangle \pm \langle a, \alpha''(0)\rangle = 0
+                \end{gather*}
+                Por tanto podemos continuar la cuenta anterior
+                \begin{gather*}
+                    0 \leq h''(0) = \langle \alpha''(0), a \rangle = \pm \langle A_{p_0}v, v \rangle = \pm \sigma_{p_0}(v,v) \qquad \forall v \in T_{p_0}S
+                \end{gather*}
+                Lo que nos dice que $\sigma_{p_0}$ es semidefinida positiva, lo que nos dice que
+                \begin{gather*}
+                    det(\sigma_{p_0}) = K_{p_0} \geq 0
+                \end{gather*}
+                Vamos a resumir el proceso que hemos hecho. Hemos tomado un $a\in S^2$ y hemos visto que existe un $p_0\in S^2$ tal que 
+                \begin{gather*}
+                    N_{p_0}=\pm a \qquad \text{y} \qquad K_{p_0}\geq 0
+                \end{gather*}
+                lo que nos dice que la aplicación $N_{p_0}$ es sobreyectiva salvo por un signo. Además, con un simple razonamiento se puede ver que $N_{p_0}=a$ si $N$ es interior. Si $N$ fuera exterior habría que repetir todo el cálculo pero con el máximo y llegaríamos al mismo resultado.  En cualquier caso llegamos a que efectivamente $N_{|_A}$ es sobreyectiva.\\
+            \end{solucion}
+        \end{ejercicio}
+        Una vez resuelto este ejercicio vamos a retomar el cálculo que estábamos haciendo. Teníamos que 
+        \begin{gather*}
+            \int_S K^+ = \int_{S^2} n(N, \chi_A)
+        \end{gather*}
+        y vamos a tratar ahora de estudiar el término de la derecha. Podemos tomar un $a\in S^2$ y recordando que
+        \begin{gather*}
+            n(N, \chi_A)(a) = \sum_{N(p)=a} \chi_A(p)
+        \end{gather*}
+        El ejercicio anterior nos dice que 
+        \begin{gather*}
+            n(N, \chi_A)(a) = \sum_{N(p)=a} \chi_A(p) \geq 1 \qquad \forall a \in S^2
+        \end{gather*}
+        es decir, que
+        \begin{gather*}
+            \int_{S^2} n(N, \chi_A) \geq \int_{S_2} 1 = 4\pi
+        \end{gather*}
+        Reescribiendo la expresión completa llegamos a que para cualquier superficie $S$ compacta se tiene 
+        \begin{gather*}
+            \boxed{
+                \int_S K^+ \geq 4\pi
+            }
+        \end{gather*}
+        Como $|K| \geq K^+$ se tendrá también que 
+        \begin{gather*}
+            \boxed{
+                \int_S |K| \geq 4\pi
+            }
+        \end{gather*}
+        En caso de que se verifique la igualdad se tendrá necesariamente $K\geq 0$. Este resultado recibe el nombre de \textbf{Teorema de Chern-Lashoff}. 
     \end{enumerate}
 \end{ejemplo}
+
+\section{Teorema de la Divergencia en $\bb{R}^3$}
+
+\begin{teo}
+    Sea $S\subset \bb{R}^3$ una superficie compacta y conexa y $N$ su aplicación de Gauss interior. Si $X:\overline{\Omega} \to \bb{R}^3$ es un campo (de vectores diferenciable), donde $\Omega$ es el dominio (interior) determinado por $S$, entonces
+    \begin{gather*}
+        \int_\Omega div(X) = - \int_S \langle X, N \rangle
+    \end{gather*}
+    donde
+    \begin{gather*}
+        (div(X))(p) = \left(\frac{\partial X^1}{\partial x_1}, \frac{\partial X^2}{\partial x_2}, \frac{\partial X^3}{\partial x_3}\right) = tr((dX)_p)
+    \end{gather*}
+\end{teo}
+\begin{observacion}
+    Si tomásemos el normal exterior tendríamos la igualdad con el otro signo, es decir,
+    \begin{gather*}
+        \int_\Omega div(X) = \int_S \langle X, N \rangle
+    \end{gather*}
+\end{observacion}
+
