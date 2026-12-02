@@ -1,0 +1,141 @@
+{
+  "comment": "Posición de los nodos sobre el modelo 3D detallado de la ETSIIT (unidades del STL, Z arriba).",
+  "spiral": {
+    "radius": 0.62,
+    "turnsPerFloor": 0.85,
+    "startDeg": -100
+  },
+  "floors": [
+    {
+      "id": "P-1",
+      "z": -1.702
+    },
+    {
+      "id": "P0",
+      "z": 0
+    },
+    {
+      "id": "P1",
+      "z": 1.703
+    },
+    {
+      "id": "P2",
+      "z": 3.405
+    },
+    {
+      "id": "P3",
+      "z": 5.108
+    },
+    {
+      "id": "P4",
+      "z": 6.81
+    }
+  ],
+  "nodes": [
+    {
+      "id": "entrada",
+      "floorId": "P0",
+      "x": -7.89,
+      "y": -12.38,
+      "z": -1.42
+    },
+    {
+      "id": "paseo",
+      "floorId": "P0",
+      "x": -1.58,
+      "y": -12.73,
+      "z": 0
+    },
+    {
+      "id": "entrada_b",
+      "floorId": "P0",
+      "x": -0.38,
+      "y": 11.6,
+      "z": 0
+    },
+    {
+      "id": "pasillo_p0",
+      "floorId": "P0",
+      "x": -0.09,
+      "y": 14.32,
+      "z": 0
+    },
+    {
+      "id": "ascensor_p0",
+      "floorId": "P0",
+      "x": 2.59,
+      "y": 13.39,
+      "z": 0
+    },
+    {
+      "id": "escalera_p0",
+      "floorId": "P0",
+      "x": 4.8,
+      "y": 14.12,
+      "z": 0
+    },
+    {
+      "id": "escalera_p2",
+      "floorId": "P2",
+      "x": 4.8,
+      "y": 14.12,
+      "z": 3.4
+    },
+    {
+      "id": "ascensor_p2",
+      "floorId": "P2",
+      "x": 2.59,
+      "y": 13.39,
+      "z": 3.4
+    },
+    {
+      "id": "pasillo_p2",
+      "floorId": "P2",
+      "x": 3.33,
+      "y": 13.61,
+      "z": 3.4
+    },
+    {
+      "id": "aula_2_2",
+      "floorId": "P2",
+      "x": -13.13,
+      "y": 15.2,
+      "z": 3.4
+    },
+    {
+      "id": "entrada_hall",
+      "floorId": "P0",
+      "x": -7.73,
+      "y": -4.11,
+      "z": 0
+    },
+    {
+      "id": "entrada_a",
+      "floorId": "P0",
+      "x": -1.27,
+      "y": -0.77,
+      "z": 0
+    },
+    {
+      "id": "aula_2_1",
+      "floorId": "P2",
+      "x": -16.68,
+      "y": 15.47,
+      "z": 3.41
+    },
+    {
+      "id": "aula_2_3",
+      "floorId": "P2",
+      "x": -9.62,
+      "y": 14.75,
+      "z": 3.41
+    },
+    {
+      "id": "aula_2_4",
+      "floorId": "P2",
+      "x": -6.44,
+      "y": 14.22,
+      "z": 3.41
+    }
+  ]
+}

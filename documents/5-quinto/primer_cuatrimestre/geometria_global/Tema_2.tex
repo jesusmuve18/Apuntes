@@ -1475,14 +1475,105 @@ Este cálculo justifica el Teorema de Fubini que vamos a enunciar a continuació
     \end{gather*}
     donde
     \begin{gather*}
-        (div(X))(p) = \left(\frac{\partial X^1}{\partial x_1}, \frac{\partial X^2}{\partial x_2}, \frac{\partial X^3}{\partial x_3}\right) = tr((dX)_p)
+        (div(X))(p) = \left(\frac{\partial X^1}{\partial x_1} + \frac{\partial X^2}{\partial x_2} + \frac{\partial X^3}{\partial x_3}\right)(p) = tr((dX)_p)
     \end{gather*}
+    \begin{proof}
+        La demostración de este teorema es análogo al que se hizo para curvas y usa el Teorema de Sard, Teorema del Área, Teorema de Fubini y el Teorema Fundamental del Cálculo.
+    \end{proof}
 \end{teo}
+
 \begin{observacion}
     Si tomásemos el normal exterior tendríamos la igualdad con el otro signo, es decir,
     \begin{gather*}
         \int_\Omega div(X) = \int_S \langle X, N \rangle
     \end{gather*}
     expresión que suele aparecer en la literatura.
+\end{observacion}
+
+\begin{observacion}
+    Veamos a continuación un conjunto de demostraciones análogo al que vimos para este Teorema en Curvas:
+    \begin{enumerate}
+        \item Los físicos siguen siendo condescendientes porque considerando el flujo del campo, $\phi_t = I+tX$, si es un difeomorfismo para $|t|<\veps$, entonces
+        \begin{gather*}
+            \left.\frac{d}{dt}\right|_{t=0} vol(\phi_t(\Omega))
+        \end{gather*}
+
+        \item Vamos a considerar el campo $X: \bb{R}^3 \to \bb{R}^3$ dado por
+        \begin{gather*}
+            X(x) = a \qquad \forall x \in \bb{R}^3
+        \end{gather*}
+        Entonces tendremos que
+        \begin{gather*}
+            (div(X))(x) = tr((dX)_x) = tr(0_x) = 0
+        \end{gather*}
+        y aplicando el Teorema de la Divergencia en $\bb{R}^3$ tenemos
+        \begin{gather*}
+            0 = \int_S \langle a, N \rangle = \int_S \langle N(p), a \rangle \ dp \qquad  \forall a\in \bb{R}^3
+        \end{gather*}
+        por lo que necesariamente
+        \begin{gather*}
+            \left\langle \int_S N,a \right\rangle = 0 \Rightarrow \int_S N(p)\ dp = 0
+        \end{gather*}
+
+        \item Consideramos ahora el campo $X:\bb{R}^3 \to \bb{R}^3$ dado por 
+        \begin{gather*}
+            X(x) = x-a \qquad \forall x \in \bb{R}^3
+        \end{gather*}
+        donde $a\in \bb{R}^3$ fijo. Análogamente a como estudiamos en curvas tendremos
+        \begin{gather*}
+            div(X)(x) = 3 \qquad \forall x \in \bb{R}^3
+        \end{gather*}
+        Por lo que aplicando el Teorema de la Divergencia en $\bb{R}^3$ tendremos
+        \begin{gather*}
+            \int_\Omega 3 = - \int_S \langle p-a, N(p)\rangle\ dp
+        \end{gather*}
+        Despejando llegamos a la siguiente expresión
+        \begin{gather*}
+            \boxed{vol(\Omega) = -\frac{1}{3} \int \langle p-a, N(p) \rangle\ dp = - \frac{1}{3} \int \langle p, N(p)\rangle\ dp}
+        \end{gather*}
+        Esto representa el cálculo del volumen de un cono.
+
+        \item Suponemos una superficie $S\subset \bb{R}^3$ compacta, conexa, $N$ la aplicación de Gauss interior, $\Omega$ el dominio interior determinado por $S$, $\veps>0$ entorno tubular y $0\leq t <\veps$. Consideramos $S_t$ la superficie paralela a distancia $t$. Aplicando la fórmula anterior a este caso llegamos a que 
+        \begin{align*}
+            vol(\Omega_t) &= 
+            -\frac{1}{3} \int_S \langle p-a, N^t(p)\rangle\ dp =\\
+            &\overset{T.C.V.}{=} \int_S \langle F_t(p)-a, N^tF_t(p)\rangle Jac(F_t)|(p)\ dp
+        \end{align*}
+        donde hemos aplicado el cambio de variable $F_t: S \to S_t$ dado por
+        \begin{gather*}
+            F_t(p) = p+tN(p)
+        \end{gather*}
+        que ya sabemos que es un difeomorfismo. Calculamos su diferencial $(dF_t)_p:T_pS \to T_{F_t(p)}S_t$ y ya vimos que para $\{e_1, e_2\}$ direcciones principales de $T_pS$ se tiene que
+        \begin{gather*}
+            (dF_t)_p(e_i) = (1-\kappa_i(p))e_i \Rightarrow T_{F_t(p)}S = T_pS
+        \end{gather*}
+        Con esto es fácil ver que $N^tF_t(p) = N(p)$ (ya que al mantenerse el plano tangente también lo hará el normal a dicho plano). También calculamos en su momento el jacobiano (igualmente es fácil verlo con el desarrollo de la diferencial anterior)
+        \begin{gather*}
+            |Jac(F_t)|(p) = 1-2tH(p) + t^2K(p)
+        \end{gather*}
+        Podemos entonces seguir el cálculo anterior 
+        \begin{align*}
+            -3 vol(\Omega_t) &= 
+            \int_S \langle F_t(p), N^tF_t(p)\rangle Jac(F_t)|(p)\ dp = \\
+            &=
+            \int_S \langle p+tN(p), N(p)\rangle(1-2tH(p)+t^2K(p))\ dp
+        \end{align*}
+        En una de las consecuencias del Teorema de Cambio de Variable para la integral en Superficies vimos que 
+        \begin{gather*}
+            vol(\Omega_t) = vol(\Omega) - tA(S) + t^2\int_S H - \frac{t^3}{3} \int_S K
+        \end{gather*}
+        Tratamos de reescribir el término de la derecha 
+        \begin{gather*}
+            \int_S \langle p, N_p\rangle dp + t \left(\int_S (-2\langle p,N_p\rangle H(p) +1)dp \right) + t^2 \left(\int_S (-2H_p + \langle p, N_p \rangle K_p)dp \right) + t^3\left(\int_S K_p dp\right)
+        \end{gather*}
+        Como esto ocurre para todo $0\leq t < \veps$ ambos polinomios tienen que ser iguales ya que coinciden casi por doquier. Aplicando que $\{1, t, t^2, t^3\}$ son linealmente independientes tendremos las siguientes igualdades:
+        \begin{gather*}
+            vol(\Omega_t) = -\frac{1}{3} \langle p, N_p\rangle dp \qquad \text{ (ya lo sabíamos)}\\
+            3 A(S) = \int_S (-2\langle p, N_p\rangle H_p +1) \Rightarrow \boxed{\int_S (1+ \langle p, N\rangle H) = 0} \qquad \text{\textbf{1ª Fórmula de Minkowski}}\\
+            \boxed{\int_S(H_p + \langle p, N_p \rangle K) = 0} \qquad \text{\textbf{2ª Fórmula de Minkowski}}
+        \end{gather*}
+        Las fórmulas de Minkowski siguen siendo válidas para el Normal exterior (ya que de considerarlo cambia de signo tanto el normal como la curvatura por lo que se mantiene igual).
+        %TODO: Escribir como teorema
+    \end{enumerate}
 \end{observacion}
 

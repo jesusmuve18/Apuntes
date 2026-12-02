@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tótem ETSIIT · Inicio de sesión</title>
+<style>
+  :root { --bg: #1E1516; --bg2: #100B0C; --card: #281D1F; --text: #F3ECEB; --muted: #B39F9E;
+          --accent: #E0857C; --ok: #9BC89F; --err: #EE9F7F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(180deg, var(--bg), var(--bg2)); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; }
+  .card { width: 100%; max-width: 420px; background: var(--card); border-radius: 28px; padding: 36px 28px;
+          text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .badge { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px; background: var(--accent);
+           color: #1E0F0F; font-weight: 800; display: flex; align-items: center; justify-content: center;
+           line-height: 1.05; font-size: 15px; }
+  .mark { font-size: 64px; height: 76px; line-height: 76px; margin-bottom: 4px; }
+  h1 { font-size: 24px; margin: 6px 0 10px; }
+  p { color: var(--muted); font-size: 17px; line-height: 1.45; margin: 0 0 8px; }
+  .ok .mark { color: var(--ok); } .err .mark { color: var(--err); }
+  button { margin-top: 18px; border: 0; border-radius: 999px; background: var(--accent); color: #1E0F0F;
+           font-size: 17px; font-weight: 700; padding: 14px 28px; min-height: 48px; cursor: pointer; }
+  .spin { width: 48px; height: 48px; margin: 14px auto; border-radius: 50%; border: 5px solid rgba(255,255,255,.12);
+          border-top-color: var(--accent); animation: r 0.9s linear infinite; }
+  @keyframes r { to { transform: rotate(360deg); } }
+  small { display: block; margin-top: 22px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main class="card" id="card" aria-live="polite">
+  <div class="badge">ETS<br>IIT</div>
+  <div class="spin" id="spin"></div>
+  <div class="mark" id="mark" hidden></div>
+  <h1 id="title">Avisando al tótem…</h1>
+  <p id="text">Un momento.</p>
+  <button id="retry" hidden>Reintentar</button>
+  <small>ETSIIT Smart Campus · tótem del vestíbulo</small>
+</main>
+<script>
+  // El QR del tótem trae ?c=<canal>. Aquí se publica «entrar» en ese canal de ntfy.sh y el tótem,
+  // suscrito a él, inicia la sesión de demostración. No se envía ningún dato personal.
+  var channel = new URLSearchParams(location.search).get("c") || "";
+  var valid = /^etsiit-totem-[0-9a-f]{16}$/.test(channel);
+  var el = function (id) { return document.getElementById(id); };
+
+  function show(state, title, text) {
+    el("card").className = "card " + state;
+    el("spin").hidden = state !== "";
+    el("mark").hidden = state === "";
+    el("mark").textContent = state === "ok" ? "✓" : "!";
+    el("title").textContent = title;
+    el("text").textContent = text;
+    el("retry").hidden = state !== "err" || !valid;
+  }
+
+  function send() {
+    show("", "Avisando al tótem…", "Un momento.");
+    fetch("https://ntfy.sh/" + channel, { method: "POST", body: "entrar" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        show("ok", "Sesión iniciada en el tótem", "Ya puedes usar el tótem con la mano: el horario sale con tu curso y tu grupo.");
+      })
+      .catch(function () {
+        show("err", "No se ha podido avisar al tótem", "Comprueba que el móvil tiene internet y vuelve a intentarlo.");
+      });
+  }
+
+  el("retry").addEventListener("click", send);
+  if (valid) send();
+  else show("err", "Código no válido", "Vuelve a escanear el QR que enseña ahora el tótem.");
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+# ETSIIT 3D Detailed Model Materials
+
+newmtl brick
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.072 0.072 0.072
+Ns 31
+d 1.000
+illum 2
+map_Kd textures/brick.png
+
+newmtl concrete
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.084 0.084 0.084
+Ns 35
+d 1.000
+illum 2
+map_Kd textures/concrete.png
+
+newmtl facade_blue
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.228 0.228 0.228
+Ns 78
+d 1.000
+illum 2
+map_Kd textures/facade_blue.png
+
+newmtl floor_classroom
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.168 0.168 0.168
+Ns 60
+d 1.000
+illum 2
+map_Kd textures/floor_classroom.png
+
+newmtl floor_interior
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.210 0.210 0.210
+Ns 73
+d 1.000
+illum 2
+map_Kd textures/floor_interior.png
+
+newmtl glass
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.510 0.510 0.510
+Ns 163
+d 0.720
+illum 2
+map_Kd textures/glass.png
+
+newmtl grass
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.030 0.030 0.030
+Ns 19
+d 1.000
+illum 2
+map_Kd textures/grass.png
+
+newmtl interior_wall
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.072 0.072 0.072
+Ns 31
+d 1.000
+illum 2
+map_Kd textures/interior_wall.png
+
+newmtl paving
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.108 0.108 0.108
+Ns 42
+d 1.000
+illum 2
+map_Kd textures/paving.png
+
+newmtl plaster_white
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.108 0.108 0.108
+Ns 42
+d 1.000
+illum 2
+map_Kd textures/plaster_white.png
+
+newmtl plaza_ochre
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.072 0.072 0.072
+Ns 31
+d 1.000
+illum 2
+map_Kd textures/plaza_ochre.png
+
+newmtl plinth_dark
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.060 0.060 0.060
+Ns 27
+d 1.000
+illum 2
+map_Kd textures/plinth_dark.png
+
+newmtl red_metal
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.348 0.348 0.348
+Ns 114
+d 1.000
+illum 2
+map_Kd textures/red_metal.png
+
+newmtl roof_edif_a
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.060 0.060 0.060
+Ns 27
+d 1.000
+illum 2
+map_Kd textures/roof_edif_a.png
+
+newmtl roof_grey
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.048 0.048 0.048
+Ns 24
+d 1.000
+illum 2
+map_Kd textures/roof_grey.png
+
+newmtl wood
+Ka 0.20 0.20 0.20
+Kd 1.000 1.000 1.000
+Ks 0.192 0.192 0.192
+Ns 67
+d 1.000
+illum 2
+map_Kd textures/wood.png
