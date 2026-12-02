@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{enumitem}
+
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\xbar}{\bar{x}}
+\newcommand{\Xbar}{\bar{X}}
+
+\title{Relación de Problemas Tema 7: Contraste de hipótesis\\ Soluciones de los ejercicios 8 al 15}
+\author{Inferencia Estadística}
+\date{}
+
+\begin{document}
+\maketitle
+
+%====================================================================
+\section*{Ejercicio 8}
+Sea $X$ con densidad $f_\theta(x)=\frac1\theta e^{-x/\theta}$, $x>0$. Se contrasta
+$H_0:\theta=\theta_0$ frente a $H_1:\theta<\theta_0$, con $\Theta=(0,\theta_0]$.
+
+\textbf{Razón de verosimilitudes.} La verosimilitud es $L_x(\theta)=\frac1\theta e^{-x/\theta}$, cuyo máximo en $(0,\infty)$ se alcanza en $\hat\theta=x$. Como $L_x$ es creciente en $\theta<x$ y decreciente en $\theta>x$, el máximo en $\Theta=(0,\theta_0]$ se alcanza en $\min\{x,\theta_0\}$. Entonces
+\[
+\lambda(x)=\frac{L_x(\theta_0)}{\sup_{\theta\in\Theta}L_x(\theta)}=
+\begin{cases}
+1 & \text{si } x\ge\theta_0,\\[2mm]
+\dfrac{\frac1{\theta_0}e^{-x/\theta_0}}{\frac1x e^{-1}}=\dfrac{x}{\theta_0}\,e^{1-x/\theta_0} & \text{si } x<\theta_0.
+\end{cases}
+\]
+Sea $t=x/\theta_0<1$ y $g(t)=te^{1-t}$. Como $g'(t)=(1-t)e^{1-t}>0$ para $t<1$, $g$ es estrictamente creciente en $(0,1)$, luego
+\[
+\lambda(x)<c\iff x<k
+\]
+para cierta constante $k$ (con $c<1$ y por tanto $k<\theta_0$).
+
+\textbf{Tamaño.} Bajo $H_0$, $X\sim\text{Exp}$ de media $\theta_0$, luego
+\[
+\Pp_{\theta_0}(X<k)=1-e^{-k/\theta_0}=\alpha\iff k=-\theta_0\ln(1-\alpha),
+\]
+que cumple $k<\theta_0$ siempre que $\alpha<1-e^{-1}\approx0.632$, rango que cubre todos los niveles de significación habituales (como $c\le1$, el TRV sólo permite tamaños hasta $1-e^{-1}$).
+
+\textbf{Test de razón de verosimilitudes de tamaño $\alpha$:}
+\[
+\boxed{\text{Se rechaza } H_0 \iff X<-\theta_0\ln(1-\alpha).}
+\]
+
+%====================================================================
+\section*{Ejercicio 9}
+Sea $X\sim B(n,p)$, $p\in(0,1)$, y el contraste $H_0:p\le p_0$ frente a $H_1:p>p_0$.
+
+\textbf{Razón de verosimilitudes.} $L_x(p)=\binom nx p^x(1-p)^{n-x}$, con estimador de máxima verosimilitud $\hat p=x/n$ en $\Theta=(0,1)$. En $\Theta_0=(0,p_0]$ el máximo se alcanza en $\min\{x/n,p_0\}$. Así:
+\[
+\lambda(x)=
+\begin{cases}
+1 & \text{si } x/n\le p_0,\\[2mm]
+\dfrac{p_0^{\,x}(1-p_0)^{n-x}}{\left(\frac xn\right)^{x}\left(1-\frac xn\right)^{n-x}} & \text{si } x/n>p_0.
+\end{cases}
+\]
+Para $x/n>p_0$,
+\[
+\ln\lambda(x)=-n\left[\hat p\ln\frac{\hat p}{p_0}+(1-\hat p)\ln\frac{1-\hat p}{1-p_0}\right]=-n\,h(\hat p),
+\]
+con $h(\hat p)=\hat p\ln\frac{\hat p}{p_0}+(1-\hat p)\ln\frac{1-\hat p}{1-p_0}$. Se tiene $h(p_0)=0$ y
+$h'(\hat p)=\ln\frac{\hat p(1-p_0)}{p_0(1-\hat p)}>0$ si $\hat p>p_0$. Por tanto $h$ es creciente en $(p_0,1)$ y $\lambda$ es decreciente en $x$ para $x/n>p_0$. En consecuencia
+\[
+\lambda(x)<c\iff x>k .
+\]
+
+\textbf{Tamaño.} La función $p\mapsto\Pp_p(X>k)$ es creciente en $p$, luego
+\[
+\sup_{p\le p_0}\Pp_p(X>k)=\Pp_{p_0}(X>k)=\sum_{j=k+1}^{n}\binom nj p_0^{\,j}(1-p_0)^{n-j}.
+\]
+
+\textbf{Test de razón de verosimilitudes:}
+\[
+\boxed{\text{Se rechaza } H_0 \iff X>k,\quad\text{con } k \text{ tal que } \Pp_{p_0}(X>k)\le\alpha}
+\]
+(se toma el menor $k$ entero que cumple la desigualdad; el tamaño exacto es $\Pp_{p_0}(X>k)$, que en general es menor que $\alpha$, por ser $X$ discreta y el test no aleatorizado).
+
+%====================================================================
+\section*{Ejercicio 10}
+Sea $f_\theta(x)=\theta x^{\theta-1}$, $0<x<1$, $\theta>0$. Se contrasta $H_0:\theta\le\theta_0$ frente a $H_1:\theta>\theta_0$.
+
+\textbf{Razón de verosimilitudes.} $\ln L_x(\theta)=\ln\theta+(\theta-1)\ln x$, que es cóncava en $\theta$ y se maximiza en $\hat\theta=-1/\ln x=1/y$, donde $y=-\ln x>0$. En $\Theta_0=(0,\theta_0]$ el máximo se alcanza en $\min\{\hat\theta,\theta_0\}$. Luego $\lambda(x)=1$ si $\hat\theta\le\theta_0$, y si $\hat\theta>\theta_0$ (es decir, $\theta_0y<1$):
+\[
+\lambda(x)=\frac{\theta_0\,e^{-y(\theta_0-1)}}{\frac1y\,e^{-y(1/y-1)}}=\theta_0y\,e^{1-\theta_0y}=u\,e^{1-u},\qquad u=\theta_0 y<1 .
+\]
+Como $u\mapsto ue^{1-u}$ es estrictamente creciente en $(0,1)$,
+\[
+\lambda(x)<c\iff u<k'\iff -\theta_0\ln x<k'\iff x>e^{-k'/\theta_0}=:d .
+\]
+
+\textbf{Tamaño.} $\Pp_\theta(X>d)=1-d^{\theta}$, que es creciente en $\theta$. Entonces
+\[
+\sup_{\theta\le\theta_0}\Pp_\theta(X>d)=1-d^{\theta_0}=\alpha\iff d=(1-\alpha)^{1/\theta_0}.
+\]
+
+\textbf{Test de razón de verosimilitudes de tamaño $\alpha$:}
+\[
+\boxed{\text{Se rechaza } H_0\iff X>(1-\alpha)^{1/\theta_0}.}
+\]
+
+%====================================================================
+\section*{Ejercicio 11}
+Se tiene $n=9$, $\xbar=26$, $\sum x_i^2=6106$. El fabricante afirma $\mu\ge30$, luego
+\[
+H_0:\mu\ge30\qquad H_1:\mu<30,\qquad \alpha=0.01 .
+\]
+
+\subsection*{a) Varianza desconocida}
+Se supone $X\sim N(\mu,\sigma^2)$ con $\sigma^2$ desconocida. Entonces
+\[
+\sum(x_i-\xbar)^2=\sum x_i^2-n\xbar^2=6106-9\cdot26^2=6106-6084=22,
+\qquad s^2=\frac{22}{8}=2.75,\quad s=1.658 .
+\]
+Estadístico:
+\[
+t_{\exp}=\frac{\xbar-\mu_0}{s/\sqrt n}=\frac{26-30}{1.658/3}=-7.24 .
+\]
+Región crítica: $t_{\exp}<-t_{8;0.01}=-2.896$. Como $-7.24<-2.896$, \textbf{se rechaza $H_0$}: hay evidencia, al nivel $0.01$, de que la distancia media es inferior a 30 millas (el $p$-valor es del orden de $4.5\cdot10^{-5}$).
+
+\subsection*{b) Desviación típica conocida $\sigma=5.5$}
+\[
+z_{\exp}=\frac{\xbar-\mu_0}{\sigma/\sqrt n}=\frac{26-30}{5.5/3}=-2.18 .
+\]
+Región crítica: $z_{\exp}<-z_{0.01}=-2.326$. Como $-2.18>-2.326$, \textbf{no se rechaza $H_0$} al nivel $0.01$ (el $p$-valor es aproximadamente $0.0146$, luego sí se rechazaría a niveles $\ge0.0146$, por ejemplo $0.05$).
+
+\textbf{Conclusión.} Con $\sigma$ desconocida (estimada por $s=1.66$, mucho menor que $5.5$) se rechaza la afirmación del fabricante, mientras que con $\sigma=5.5$ conocida no hay evidencia suficiente al nivel $0.01$.
+
+%====================================================================
+\section*{Ejercicio 12}
+Sea $X\sim N(\mu,\sigma^2)$ con $\mu$ desconocida. El fabricante afirma $\sigma\le70$, es decir $\sigma^2\le4900$:
+\[
+H_0:\sigma^2\le70^2\qquad H_1:\sigma^2>70^2,\qquad\alpha=0.02 .
+\]
+Datos: $n=26$, $s=84$. El estadístico es $\chi^2=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}$ bajo $H_0$ (en la frontera):
+\[
+\chi^2_{\exp}=\frac{25\cdot84^2}{70^2}=25\cdot1.44=36 .
+\]
+Región crítica: $\chi^2_{\exp}>\chi^2_{25;0.02}=41.57$. Como $36<41.57$, \textbf{no se rechaza $H_0$}: los datos no proporcionan evidencia suficiente, al nivel $0.02$, para rechazar la afirmación del fabricante. (El $p$-valor es $\Pp(\chi^2_{25}>36)\approx0.072$.)
+
+%====================================================================
+\section*{Ejercicio 13}
+Sean $X_A\sim N(\mu_A,\sigma^2)$ y $X_B\sim N(\mu_B,\sigma^2)$ independientes, con varianzas desconocidas pero iguales (hipótesis que se comprueba más abajo). El profesor afirma que su método es mejor ($\mu_A>\mu_B$); se pregunta si hay evidencia para rechazar el nuevo método, es decir, para concluir que no es mejor que el tradicional:
+\[
+H_0:\mu_A-\mu_B\ge0\qquad H_1:\mu_A-\mu_B<0,\qquad\alpha=0.05 .
+\]
+\textbf{Datos.} $n_A=n_B=9$.
+\[
+\xbar_A=\frac{49.5}{9}=5.5,\quad \sum(x_i-\xbar_A)^2=14,\quad s_A^2=1.75;
+\qquad
+\xbar_B=\frac{45}{9}=5,\quad \sum(y_i-\xbar_B)^2=12,\quad s_B^2=1.5 .
+\]
+\textbf{Igualdad de varianzas.} $F_{\exp}=s_B^2/s_A^2=0.857\in(1/F_{8,8;0.025},F_{8,8;0.025})=(0.226,4.43)$, luego es razonable suponer varianzas iguales.
+
+\textbf{Estadístico.}
+\[
+s_p^2=\frac{14+12}{16}=1.625,\quad s_p=1.275,
+\qquad
+t_{\exp}=\frac{\xbar_A-\xbar_B}{s_p\sqrt{\frac19+\frac19}}=\frac{0.5}{1.275\cdot0.4714}=0.832 .
+\]
+Región crítica: $t_{\exp}<-t_{16;0.05}=-1.746$. Como $0.832>-1.746$, \textbf{no se rechaza $H_0$}: los datos no proporcionan evidencia para rechazar el nuevo método (de hecho, la media muestral del grupo A es mayor).
+
+\textit{Observación.} Si se planteara el contraste en sentido contrario ($H_0:\mu_A\le\mu_B$ frente a $H_1:\mu_A>\mu_B$), la región crítica sería $t_{\exp}>1.746$ y tampoco se rechazaría ($p$-valor $\approx0.209$): los datos no permiten afirmar que el nuevo método sea significativamente mejor ni peor.
+
+%====================================================================
+\section*{Ejercicio 14}
+Se suponen dos poblaciones normales independientes con varianzas desconocidas e iguales. Se quiere contrastar la afirmación de que la media de la primera supera en al menos una unidad la de la segunda:
+\[
+H_0:\mu_1-\mu_2\ge1\qquad H_1:\mu_1-\mu_2<1,\qquad\alpha=0.01 .
+\]
+\textbf{Datos.}
+\[
+n_1=8,\ \xbar=\frac{1032}{8}=129,\ \sum(x_i-\xbar)^2=554,\ s_1^2=79.14;
+\]
+\[
+n_2=9,\ \bar y=\frac{1134}{9}=126,\ \sum(y_i-\bar y)^2=968,\ s_2^2=121 .
+\]
+\textbf{Igualdad de varianzas.} $F_{\exp}=s_2^2/s_1^2=1.53<F_{8,7;0.025}$ (aprox.\ $4.9$), luego es admisible suponer varianzas iguales.
+
+\textbf{Estadístico.}
+\[
+s_p^2=\frac{554+968}{15}=101.47,\quad s_p=10.07,
+\qquad
+t_{\exp}=\frac{\xbar-\bar y-1}{s_p\sqrt{\frac18+\frac19}}=\frac{129-126-1}{10.07\cdot0.4859}=0.409 .
+\]
+Región crítica: $t_{\exp}<-t_{15;0.01}=-2.602$. Como $0.409>-2.602$, \textbf{no se rechaza $H_0$}: no hay evidencia, al nivel $0.01$, en contra de que la primera media supere a la segunda en al menos una unidad ($p$-valor $=\Pp(t_{15}<0.409)\approx0.656$).
+
+%====================================================================
+\section*{Ejercicio 15}
+Sean $X_A\sim N(\mu_A,\sigma_A^2)$ y $X_B\sim N(\mu_B,\sigma_B^2)$ independientes.
+
+\textbf{Datos.}
+\[
+n_A=6,\ \xbar_A=\frac{83}{6}=13.83,\ \sum(x_i-\xbar_A)^2=18.83,\ s_A^2=3.767;
+\]
+\[
+n_B=5,\ \xbar_B=\frac{90}{5}=18,\ \sum(y_i-\xbar_B)^2=14,\ s_B^2=3.5 .
+\]
+
+\subsection*{a)}
+\textbf{Contraste:} $H_0:\mu_A=\mu_B$ frente a $H_1:\mu_A\ne\mu_B$, con $\alpha=0.05$.
+
+\textbf{Hipótesis:} las dos poblaciones son normales, las muestras son aleatorias simples e independientes, y las varianzas son desconocidas pero iguales ($\sigma_A^2=\sigma_B^2$). Esta última se puede comprobar con el test $F$: $F_{\exp}=s_B^2/s_A^2=0.929$, que pertenece a $(F_{4,5;0.975},F_{4,5;0.025})=(0.107,7.39)$, luego no se rechaza la igualdad de varianzas.
+
+\textbf{Estadístico:}
+\[
+s_p^2=\frac{18.83+14}{9}=3.648,\quad s_p=1.910,
+\qquad
+t_{\exp}=\frac{13.83-18}{1.910\sqrt{\frac16+\frac15}}=\frac{-4.167}{1.157}=-3.60 .
+\]
+Región crítica: $|t_{\exp}|>t_{9;0.025}=2.262$. Como $3.60>2.262$, \textbf{se rechaza $H_0$}: no puede suponerse que el contenido medio de grasa sea el mismo en las dos granjas ($p$-valor $\approx0.0057$).
+
+\subsection*{b)}
+\textbf{Intervalo de confianza para $\sigma_B^2$ (media desconocida), nivel $0.9$.} Con $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{4}$ y $\alpha=0.1$:
+\[
+\left(\frac{(n-1)s_B^2}{\chi^2_{4;0.05}},\ \frac{(n-1)s_B^2}{\chi^2_{4;0.95}}\right)
+=\left(\frac{14}{9.488},\ \frac{14}{0.711}\right)=(1.476,\ 19.70).
+\]
+Como $3\in(1.476,\,19.70)$, \textbf{puede aceptarse} que $\sigma_B^2=3$.
+
+\textbf{Problema de contraste dual.}
+\[
+H_0:\sigma_B^2=3\qquad H_1:\sigma_B^2\ne3 .
+\]
+\textbf{Test:} se rechaza $H_0$ si
+\[
+\chi^2_{\exp}=\frac{(n-1)s_B^2}{\sigma_0^2}<\chi^2_{4;0.95}=0.711
+\quad\text{o}\quad
+\chi^2_{\exp}>\chi^2_{4;0.05}=9.488 .
+\]
+Aquí $\chi^2_{\exp}=14/3=4.667\in(0.711,\,9.488)$, luego no se rechaza $H_0$, en coincidencia con el intervalo de confianza (dualidad entre intervalos de confianza y contrastes).
+
+\textbf{Tamaño del test:}
+\[
+\Pp_{\sigma^2=3}\left(\chi^2_4<0.711\right)+\Pp_{\sigma^2=3}\left(\chi^2_4>9.488\right)=0.05+0.05=0.10 .
+\]
+El tamaño es $\alpha=0.1$ (que es también el nivel de significación asociado al nivel de confianza $0.9$ del intervalo).
+
+\end{document}

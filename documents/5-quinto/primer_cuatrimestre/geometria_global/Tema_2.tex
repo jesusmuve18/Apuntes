@@ -1166,20 +1166,20 @@ Este hecho da sentido al hecho de que al conjunto $\{\chi_i, ..., \chi_k\}$ se l
 \end{align*}
 donde en $(\ast)$ hemos aplicado que $\chi_i(p)h(p,t)$ se anula fuera de $V_i\times(a,b)$. Consideramos la aplicación
 \begin{gather*}
-    X^i\times 1: U_i\times (a,b) \to V^i\times(a,b)
+    X^i\times 1_{(a,b)}: U_i\times (a,b) \to V_i\times(a,b)
 \end{gather*}
-donde $X^i \times(a,b)$ es un abierto de $\bb{R}^3$ y $V^i\times (a,b)$ es el producto de una superficie por un intervalo real. Es fácil ver así que $X^i\times(a,b)$ es un difeomorfismo. Esto nos permite aplicar el \hyperref[teo:cambio_variable_integral_sup]{Teorema de Cambio de Variable Integal en superficies}.
+donde $U_i \times(a,b)$ es un abierto de $\bb{R}^3$ y $V_i\times (a,b)$ es el producto de una superficie por un intervalo real. Es fácil ver así que $X^i\times(a,b)$ es un difeomorfismo. Esto nos permite aplicar el \hyperref[teo:cambio_variable_integral_sup]{Teorema de Cambio de Variable Integal en superficies}.
 \begin{align*}
     \int_{S\times(a,b)} h(p,t)\ dp\ dt &= 
     \sum_{i=1}^k \int_{(X^i\times 1_{(a,b)})(U_i\times(a,b))} \chi_i(p)h(p,t)\ dp\ dt =\\
     &\overset{T.C.V}{=}
-    \sum_{i=1}^k \int_{U_i\times(a,b)} \chi_i(X^i(u,v))h(X^i(u,v), t) |Jac(X^i \times 1)|(u,v,t)\ du\ dv\ dt =\\
+    \sum_{i=1}^k \int_{U_i\times(a,b)} \chi_i(X^i(u,v))h(X^i(u,v), t) |Jac(X^i \times 1_{(a,b)})|(u,v,t)\ du\ dv\ dt =\\
     &=
     \sum_{i=1}^k \int_{U_i\times(a,b)} \chi_i(X^i(u,v))h(X^i(u,v), t) |Jac(X^i)|(u,v)\ du\ dv\ dt =
 \end{align*}
 y llegamos a una integral de Lebesgue en un abierto de $\bb{R}^3$. Podemos entonces aplicar el Teorema de Fubini para integrales de Lebesgue. Dicho Teorema nos plantea dos posibles órdenes de integración:
 \begin{enumerate}
-    \item Vamos a integrar primero respecto de $t$.
+    \item Vamos a integrar primero respecto de $t\in(a,b)$.
     \begin{align*}
         \int_{S\times(a,b)} h(p,t)\ dp\ dt &= 
         \sum_{i=1}^k \int_{U_i\times(a,b)} \chi_i(X^i(u,v))h(X^i(u,v), t) |Jac(X^i)|(u,v)\ du\ dv\ dt =\\
@@ -1192,7 +1192,7 @@ y llegamos a una integral de Lebesgue en un abierto de $\bb{R}^3$. Podemos enton
         \int_S \left(\int_a^b h(p,t)\ dt\right)\ dp =\
     \end{align*}
     % La proposición es cuando esté tapado todo menos un número finito de curvas y en este caso está totalmente tapado por la parametrización.
-    \item Vamos a integrar primero respecto de $U_i$.
+    \item Vamos a integrar primero respecto de $(u,v)\in U_i$.
     \begin{align*}
         \int_{S\times(a,b)} h(p,t)\ dp\ dt &= 
         \sum_{i=1}^k \int_{U_i\times(a,b)} \chi_i(X^i(u,v))h(X^i(u,v), t) |Jac(X^i)|(u,v)\ du\ dv\ dt =\\
@@ -1483,5 +1483,6 @@ Este cálculo justifica el Teorema de Fubini que vamos a enunciar a continuació
     \begin{gather*}
         \int_\Omega div(X) = \int_S \langle X, N \rangle
     \end{gather*}
+    expresión que suele aparecer en la literatura.
 \end{observacion}
 
