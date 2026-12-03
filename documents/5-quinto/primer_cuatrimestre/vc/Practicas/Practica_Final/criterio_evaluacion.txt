@@ -1,0 +1,16 @@
+Criterios de la evaluación del proyecto final:
+	– Presentación
+		• Calidad de la exposición oral y las diapositivas creadas.
+		• Respuestas a las preguntas formuladas.
+	– Notebook
+	• Claridad y calidad de los códigos y comentarios asociados.
+	• Cuaderno bien estructurado y presentado.
+	– Memoria
+		• Calidad de la redacción, estructura y presentación del trabajo realizado.
+		• Adecuada motivación del proyecto desarrollado.
+		• Objetivos, métodos, resultados y conclusiones claramente expuestos.
+	– Calidad general del trabajo realizado
+		• Incluyendo una valoración de la dificultad del mismo.
+	– Vídeo
+		• Claridad y calidad del vídeo generado.
+		• Al ser algo optativo, servirá para “subir” nota y/o “compensar” ciertas carencias de la entrega.

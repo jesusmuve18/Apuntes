@@ -1,0 +1,29 @@
+a) Nombre de los participantes:
+ - Jesús Muñoz Velasco 
+ - Daniel Morán Sánchez 
+ - Luis Esteban Valdivieso Gonzalez
+ - Ramón Domech León 
+ - Andrés Borja Duro 
+
+
+b) Título del proyecto:
+"Detección de Deepfakes en Imágenes Faciales: Comparativa entre Extracción de Características Clásicas y Redes Neuronales Convolucionales"
+
+
+c) Muy breve descripción del proyecto:
+El auge de la IA generativa ha hecho que distinguir entre fotografías reales y rostros sintéticos o manipulados (deepfakes) sea un reto de gran relevancia. El objetivo de este proyecto es abordar este desafío como un problema de clasificación binaria (Real vs. Fake) trabajando exclusivamente sobre imágenes estáticas, lo que nos permitirá centrarnos en analizar los artefactos visuales que dejan los algoritmos de manipulación facial sin la sobrecarga computacional del vídeo.
+
+Para resolver el problema y aplicar los distintos bloques de la asignatura, planteamos un pipeline estructurado en tres fases donde compararemos el enfoque clásico de visión por computador frente al aprendizaje profundo:
+1. Detección y recorte del rostro (Preprocesado): Uso de herramientas como OpenCV o MTCNN para localizar y recortar únicamente la región facial de cada imagen, eliminando el fondo para que los modelos se centren en la piel, los bordes del rostro y las facciones.
+2. Enfoque Clásico (Extracción de características + Aprendizaje Automático tradicional): Extraeremos descriptores manuales tanto en el dominio espacial/textura (como LBP —Local Binary Patterns— o HOG para captar anomalías en la piel y contornos) como en el dominio frecuencial (aplicando la Transformada de Fourier / FFT para detectar patrones artificiales en las altas frecuencias). Con estos vectores de características entrenaremos clasificadores clásicos como SVM (Support Vector Machines) o Random Forest.
+3. Enfoque Deep Learning: Aplicaremos transferencia de aprendizaje (transfer learning) con una red neuronal convolucional preentrenada (como EfficientNet o ResNet), evaluando hasta qué punto el aprendizaje automático de características supera a los descriptores clásicos.
+
+Evaluación:
+Compararemos el rendimiento, el tiempo de entrenamiento y la capacidad de generalización de ambos enfoques utilizando métricas propias de clasificación binaria en contextos de seguridad: Accuracy Balanceado, F1-Score y el área bajo la curva (AUC-ROC).
+	
+	
+d) Base de datos de imágenes que se usará (nombre y URL):
+FaceForensics++ (Subconjunto de imágenes/fotogramas extraídos): Utilizaremos un subconjunto manejable de imágenes estáticas procedentes de este dataset de referencia para contar con rostros reales y manipulados (FaceSwap, Deepfakes).
+URL oficial: https://github.com/ondyari/faceforensics
+Deepfake and Real Images (Kaggle): Versión lista en formato imagen (rostros ya recortados y etiquetados en carpetas Real y Fake) ideal para trabajar directamente en Google Colab sin problemas de almacenamiento.
+URL: https://www.kaggle.com/datasets/manjilkarki/deepfake-and-real-images

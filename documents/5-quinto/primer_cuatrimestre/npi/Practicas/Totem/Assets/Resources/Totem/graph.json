@@ -32,6 +32,13 @@
       "nameEn": "Second floor",
       "planAsset": "indoor/plans/planta_segunda.jpg",
       "level": 2
+    },
+    {
+      "id": "P1",
+      "nameEs": "Primera planta",
+      "nameEn": "First floor",
+      "planAsset": "",
+      "level": 1
     }
   ],
   "nodes": [
@@ -191,6 +198,36 @@
       "descriptionEn": "Aula 2.4",
       "planX": 0.5,
       "planY": 0.5
+    },
+    {
+      "id": "biblioteca",
+      "floorId": "P1",
+      "nameEs": "Biblioteca",
+      "nameEn": "Biblioteca",
+      "descriptionEs": "Biblioteca",
+      "descriptionEn": "Biblioteca",
+      "planX": 0.5,
+      "planY": 0.5
+    },
+    {
+      "id": "escaleras_a_p1",
+      "floorId": "P1",
+      "nameEs": "Escaleras A P1",
+      "nameEn": "Escaleras A P1",
+      "descriptionEs": "Escaleras A P1",
+      "descriptionEn": "Escaleras A P1",
+      "planX": 0.5,
+      "planY": 0.5
+    },
+    {
+      "id": "aula_2_6",
+      "floorId": "P2",
+      "nameEs": "Aula 2.6",
+      "nameEn": "Aula 2.6",
+      "descriptionEs": "Aula 2.6",
+      "descriptionEn": "Aula 2.6",
+      "planX": 0.5,
+      "planY": 0.5
     }
   ],
   "edges": [
@@ -328,6 +365,24 @@
       "instructionEn": "Walk to Aula 2.4.",
       "reverseInstructionEs": "Camina hasta Pasillo de aulas (segunda planta).",
       "reverseInstructionEn": "Walk to Pasillo de aulas (segunda planta)."
+    },
+    {
+      "from": "escaleras_a_p1",
+      "to": "biblioteca",
+      "kind": "WALK",
+      "instructionEs": "Camina hasta Biblioteca.",
+      "instructionEn": "Walk to Biblioteca.",
+      "reverseInstructionEs": "Camina hasta Escaleras A P1.",
+      "reverseInstructionEn": "Walk to Escaleras A P1."
+    },
+    {
+      "from": "aula_2_6",
+      "to": "pasillo_p2",
+      "kind": "WALK",
+      "instructionEs": "Camina hasta Pasillo de aulas (segunda planta).",
+      "instructionEn": "Walk to Pasillo de aulas (segunda planta).",
+      "reverseInstructionEs": "Camina hasta Aula 2.6.",
+      "reverseInstructionEn": "Walk to Aula 2.6."
     }
   ],
   "routes": [
