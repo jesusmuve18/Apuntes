@@ -1645,7 +1645,7 @@ A la aplicación $p\in S \mapsto \langle p-a, N(p) \rangle\in \bb{R}$ se le llam
         \begin{gather*}
             \int_S Jac(F) = vol(\Omega)
         \end{gather*}
-        y a partir de aquí toda la demostración es análoga al caso de curvas.
+        y a partir de aquí toda la demostración del \textbf{Teorema del punto fijo} es análoga al caso de curvas.
     \end{enumerate}
 \end{observacion}
 
@@ -1654,6 +1654,136 @@ A la aplicación $p\in S \mapsto \langle p-a, N(p) \rangle\in \bb{R}$ se le llam
     \begin{gather*}
         |H(p)| \leq \frac{1}{R}
     \end{gather*}
-    para todo $p\in S$. ¿Qué se puede decir de $S$?
+    para todo $p\in S$. ¿Qué se puede decir de $S$?\\
+
+    \textbf{Indicaciones.} Tendremos que probar que se verifica la igualdad.
 \end{ejercicio}
+
+\begin{ejercicio}
+    Vamos a considerar el campo $X: \bb{R}^3 \to \bb{R}^3$ dado por
+    \begin{gather*}
+        X(x) = \langle x,a \rangle b
+    \end{gather*}
+    donde $a,b\in \bb{R}$ fijos. Vamos a definir otro campo $Y: \bb{R}^3 \to \bb{R}^3$ dado por
+    \begin{gather*}
+        Y(x) = \langle x, a \rangle (x \wedge b)
+    \end{gather*}
+    Si $S \subset \bb{R}^3$ es una superficie compacta y conexa, aplicar el Teorema de la Divergencia para $X$ e $Y$.\\
+
+    \textbf{Indicaciones.} Del primer campo tendremos que probar que 
+    \begin{gather*}
+        \int_S (\langle p,a\rangle N(p)) dp = -vol(\Omega)a
+    \end{gather*}
+    esto recibía el nombre de \textbf{Teorema de Arquímedes}. Del segundo campo tendremos que obtener el siguiente resultado
+    \begin{gather*}
+        \int_S (\langle p,a\rangle (N(p) \wedge p)) dp = -vol(\Omega)G
+    \end{gather*}
+    donde $G$ es el centro de gravedad de $\Omega$, es decir,
+    \begin{gather*}
+        G=\frac{1}{vol(\Omega)} \int_\Omega x dx
+    \end{gather*}
+\end{ejercicio}
+
+\begin{observacion}
+    Vamos a recordar el concepto de función soporte que definimos justo tras enunciar las fórmulas de Minkowski. Sabemos que se definía por $s_a : S \to \bb{R}$ para todo $a\in \bb{R}^3$ dada por
+    \begin{gather*}
+        s_a(p) = \langle p-a, N_p \rangle
+    \end{gather*}
+    A esta función $s_a$ tamnién la llamaremos \textbf{distancia orientada} de $a$ a $T_pS$. Considerando ahora $p$ fijo y $a$ variable podemos escribir
+    \begin{gather*}
+        s_a(p) = -h_p(a)
+    \end{gather*}
+    donde $h_p$ es la función altura. De esta forma podemos pensar en una función 
+    \begin{align*}
+        S \times \bb{R}^3 \to \bb{R}\\
+        (p,a) \mapsto \langle p-a, N_p \rangle
+    \end{align*}
+    Nos planteamos ahora qué podemos saber de $s_a$. Comencemos viendo el siguiente ejercicio.
+\end{observacion}
+
+\begin{ejercicio}
+    Sea $S$ una superficie compacta, entonces existe un $p_0\in S$ donde la segunda forma fundamental $\sigma_{p_0}$ respecto del normal interior $N_{p_0}$ es definida positiva. (En particular, $K_{p_0}>0$).
+
+    \begin{solucion}
+        Sea $a\in \bb{R}^3$ y consideramos la función $f: S \to \bb{R}$ dada por 
+        \begin{gather*}
+            f(p) = |p-a|^2
+        \end{gather*}
+        Tenemos que $f$ es continua y $S$ compacta por lo que existe un $p_0\in S$ donde $f$ alcanza su máximo. Pensamos ahora qué ocurriría si $p_0=a$. Entonces se tendría que 
+        \begin{gather*}
+            max_S f = 0, \qquad f \geq 0 \Rightarrow f\equiv 0 \Rightarrow |p-a| = 0 \quad \forall p \in S
+        \end{gather*}
+        y esto sería una contradicción. Por tanto, $p_0-a\neq 0$. Podemos así considerar la semirrecta $L_{p_0, p_0-a}$ y tendremos
+        \begin{gather*}
+            L_{p_0, p_0-a} \cap S = \{p_0\} \Rightarrow L_{p_0, p_0-a} - \{p_0\} \subset \bb{R}^3 \setminus S = \Omega \dot{\cup} (\bb{R}^3 \setminus \overline{\Omega})
+        \end{gather*}
+        Como $L_{p_0, p_0-a} - \{p_0\}$ es conexo y no acotado, necesariamente estará en $\bb{R}^3 \setminus \overline{\Omega}$, por lo que $p_0-a$ apunta afuera de $\Omega$. Vamos a considerar
+        \begin{gather*}
+            \frac{p_0-a}{|p_0-a|} \quad \text{apunta fuera de $\Omega$ y es unitario}
+        \end{gather*}
+        Sabemos que para todo $v\in T_{p_0}S$ existe un $\alpha:(-\veps, \veps)\to S$ tal que 
+        \begin{gather*}
+            \alpha(0)=p_0 \qquad \alpha'(0) = v
+        \end{gather*}
+        Por tanto contemplamos 
+        \begin{gather*}
+            s\in (-\veps, \veps) \overset{h}{\mapsto} f(\alpha(s)) = |\alpha(s)-a|^2 \in \bb{R}
+        \end{gather*}
+        y llegamos a que $h$ alcanza su máximo en $0$. Por el análisis que esto conlleva tenemos que 
+        \begin{gather*}
+            h'(0) = 0 \qquad h''(0)\leq 0
+        \end{gather*}
+        desarrollemos estas derivadas:
+        \begin{gather*}
+            h'(s) = 2 \langle \alpha(s) - a, \alpha'(s) \rangle\\
+            h''(s) = 2 (|\alpha'(s)|^2 + \langle \alpha(s)-a, \alpha''(s) \rangle)
+        \end{gather*}
+        Evaluando en $0$ tenemos
+        \begin{gather*}
+            0 = h'(0) = 2 \langle \alpha(0)-a, \alpha'(0)\rangle = 2 \langle p_0 -a, v \rangle
+        \end{gather*}
+        Como esto ocurre para todo $v\in T_{p_0}S$ necesariamente tenemos que 
+        \begin{gather*}
+            p_0 - a \perp T_{p_0}S
+        \end{gather*}
+        Uniendo esto con que $p_0-a$ apunta hacia afuera tenemos que necesariamente 
+        \begin{gather*}
+            \boxed{N_{p_0} = - \frac{p_0-a}{|p_0-a|}}
+        \end{gather*}
+        Sigamos el estudio con la segunda derivada:
+        \begin{align*}
+            0 \geq h''(0) &= 
+            2 (|\alpha'(0)|^2 + \langle \alpha(0)-a, \alpha''(0) \rangle) = 2 (|v|^2 + \langle p_0-a, \alpha''(0) \rangle) = \\
+            &=
+            2 (|v|^2 - |p_0-a| \langle N_{p_0}, \alpha''(0)\rangle)
+        \end{align*}
+        Vamos a hacer un cálculo adicional. Sabemos que 
+        \begin{gather*}
+            \langle N_{\alpha(s), \alpha'(s)}\rangle = 0 \qquad  \forall s
+        \end{gather*}
+        Al derivar y sustituir en $0$ tenemos que 
+        \begin{gather*}
+            \langle (dN)_{p_0}(v), v \rangle + \langle N_{p_0}, \alpha''(0) \rangle = 0
+        \end{gather*}
+        Por tanto podemos reescribir la expresión anterior como 
+        \begin{align*}
+            0 \geq h''(0) &= 
+            2 (|v|^2 - |p_0-a| \langle N_{p_0}, \alpha''(0)\rangle) = \\
+            &=
+            2 (|v|^2 - |p_0-a| \langle A_{p_0}v, v\rangle) = \\
+            &= 
+            2 (|v|^2 - |p_0-a| \sigma_{p_0}(v,v))
+        \end{align*}
+        Esto nos dice que $\forall v \in T_{p_0}S$ se tiene que 
+        \begin{gather*}
+            \sigma_{p_0}(v,v) \geq \frac{1}{|p_0-a|} |v|^2 \geq 0 \forall v\in T_{p_0}S
+        \end{gather*}
+        lo que nos dice finalmente que $\sigma_{p_0}$ es definida positiva. En particular, si $\sigma_{p_0}$ es definida positiva se tiene que 
+        \begin{gather*}
+            \kappa_1(p_0), \kappa_2(p_0) >0\Rightarrow K_{p_0} = \kappa_1(p_0)\kappa_2(p_0)>0
+        \end{gather*}
+        Como consecuencia tenemos que no existen superficies compactas con $K\leq 0$.
+    \end{solucion}
+\end{ejercicio}
+
 
