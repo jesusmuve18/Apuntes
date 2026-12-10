@@ -1656,7 +1656,7 @@ A la aplicación $p\in S \mapsto \langle p-a, N(p) \rangle\in \bb{R}$ se le llam
     \end{gather*}
     para todo $p\in S$. ¿Qué se puede decir de $S$?\\
 
-    \textbf{Indicaciones.} Tendremos que probar que se verifica la igualdad.
+    \textit{Indicaciones.} Tendremos que probar que se verifica la igualdad.
 \end{ejercicio}
 
 \begin{ejercicio}
@@ -1670,7 +1670,7 @@ A la aplicación $p\in S \mapsto \langle p-a, N(p) \rangle\in \bb{R}$ se le llam
     \end{gather*}
     Si $S \subset \bb{R}^3$ es una superficie compacta y conexa, aplicar el Teorema de la Divergencia para $X$ e $Y$.\\
 
-    \textbf{Indicaciones.} Del primer campo tendremos que probar que 
+    \textit{Indicaciones.} Del primer campo tendremos que probar que 
     \begin{gather*}
         \int_S (\langle p,a\rangle N(p)) dp = -vol(\Omega)a
     \end{gather*}
@@ -1774,7 +1774,7 @@ A la aplicación $p\in S \mapsto \langle p-a, N(p) \rangle\in \bb{R}$ se le llam
             &= 
             2 (|v|^2 - |p_0-a| \sigma_{p_0}(v,v))
         \end{align*}
-        Esto nos dice que $\forall v \in T_{p_0}S$ se tiene que 
+        Despejando esta desigualdad obtenemos que $\forall v \in T_{p_0}S$ se tiene que 
         \begin{gather*}
             \sigma_{p_0}(v,v) \geq \frac{1}{|p_0-a|} |v|^2 \geq 0 \forall v\in T_{p_0}S
         \end{gather*}
@@ -1782,10 +1782,132 @@ A la aplicación $p\in S \mapsto \langle p-a, N(p) \rangle\in \bb{R}$ se le llam
         \begin{gather*}
             \kappa_1(p_0), \kappa_2(p_0) >0\Rightarrow K_{p_0} = \kappa_1(p_0)\kappa_2(p_0)>0
         \end{gather*}
-        Se nos puede ocurrir ahora qué hubiera pasado si hubiésemos tomado el Normal exterior en lugar del interior y llegaríamos con un proceso análogo a que $\sigma_{p_0}$ sería definida negativa, en cuyo caso de nuevo $K_{p_0}$ saldría positiva.\\
-        
-        Como consecuencia de esto podemos afirmar que no existen superficies compactas con $K\leq 0$.
+        Se nos puede ocurrir ahora qué hubiera pasado si hubiésemos tomado el normal exterior en lugar del interior y llegaríamos con un proceso análogo a que $\sigma_{p_0}$ sería definida negativa, en cuyo caso de nuevo $K_{p_0}$ saldría positiva (al ser producto de dos valores negativos).\\
+
+        Como consecuencia de esto podemos afirmar que no existen superficies compactas con $K\leq 0$ (es decir, siempre existe algún punto en el que la curvatura de Gauss es estrictamente positiva).
     \end{solucion}
 \end{ejercicio}
 
+\begin{definicion}
+    Una superficie $S$ es un \textbf{ovaloide} si $S$ es una superficie compacta, conexa y con $K>0$. Equivalentemente 
+    \begin{gather*}
+        S\text{ ovaloide } \quad \sii \quad K_p > 0 \qquad \forall p \in S
+    \end{gather*}
+\end{definicion}
+
+\begin{ejercicio}
+    Probar que todos los elipsoides son ovaloides.\\
+
+    \textit{Indicaciones.} Podríamos definir la familia de cuádricas como 
+    \begin{gather*}
+        E = \{x\in \bb{R}^3 \ : \ xAx^t + 2 \langle b,x\rangle + c = 0\}
+    \end{gather*}
+    donde $A\in M_3(\bb{R})$ con $A=A^t$, $b\in \bb{R}^3$ y $c\in \bb{R}$. Sabemos además que 
+    \begin{gather*}
+        E \text{ elipsoide} \quad \sii E\neq \emptyset \quad A \text{ es definida}
+    \end{gather*}
+    Otra forma de describir esta familia (en forma canónica\footnote{Cualquier elipsoide será afínmente equivalente a uno de esta familia}) será 
+    \begin{gather*}
+        E = \{(x,y,z)\in \bb{R}^3\ :\ \frac{x^2}{a} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1 \}\quad a,b,c>0
+    \end{gather*}
+\end{ejercicio}
+
+\begin{observacion}
+    Una consecuencia de las observaciones que hicimos es que si $S$ es un ovaloide, entonces la segunda forma fundamental $\sigma_p$ respecto del normal interior es definida positiva para todo $p\in S$.
+    \begin{proof}
+        Denotemos por $\kappa_1, \kappa_2: S \to \bb{R}$ a las curvaturas principales de $S$ respecto del normal interior. Sabemos que estas funciones son continuas pero no diferenciables (en particular, no lo son en los puntos umbilicales). Además, tenemos que por ser ovaloide
+        \begin{gather*}
+            \kappa_1\kappa_2 = K >0
+        \end{gather*}
+        Esto nos dice de partida que ni $\kappa_1$ ni $\kappa_2$ se anulan en $S$. Dado que son continuas y no se anulan en ningún punto o ambas son positivas o ambas son negativas. Introducimos ahora el resultado que nos decía que
+        \begin{gather*}
+            \exists p_0\in S \quad \text{tal que} \quad \kappa_1(p_0),\kappa_2(p_0)>0
+        \end{gather*}
+        Lo que concluye en que $\kappa_1,\kappa_2 > 0$ en todo punto de $S$, lo que equivale a que $\sigma_{p_0}$ es definida positiva para todo $p\in S$ respecto al normal interior.
+    \end{proof}
+\end{observacion}
+
+\begin{observacion}
+    Supongamos ahora que $S\subset \bb{R}^3$ es un ovaloide, $N$ es el normal interior, $\Omega$ el dominio determinado por $S$ y tomamos un punto $p\in S$. En la asignatura de Curvas y Superficies estudiamos que 
+    $\exists W\subset \bb{R}^3$ entorno de $p$ tal que $W\cap S$ se escribe como grafo de una función definida en $T_pS$. Supongamos sin pérdida de generalidad\footnote{Solo se vería afectado por una traslación, por lo que no varían ni las curvaturas ni ningún elemento que vayamos a estudiar} que $p=(0,0,0)$. Suponemos también sin pérdida de generalidad\footnote{De nuevo solo se vería afectado por un giro, que no afecta a ningún elemento que vayamos a estudiar} que
+    \begin{gather*}
+        T_pS = \{z=0\}
+    \end{gather*}
+    Tenemos entonces que existe un $U\subset \bb{R}^2$ entorno de $(0,0)$ y $f:U\to \bb{R}$ una función tales que
+    \begin{gather*}
+        W\cap S = Grafo(f) = \{(x,y,z)\in U \ : \ z=f(x,y)\}
+    \end{gather*}
+    Por tanto, $W\cap S$ se parametriza como sigue:
+    \Func{X}{U}{W\cap S\subset \bb{R}^3}
+            {(u,v)}{(u,v,f(u,v))}
+    Esto nos dice que 
+    \begin{gather*}
+        p=(0,0,0)=X(0,0) = (0,0,f(0,0)) \Rightarrow \boxed{f(0,0) = 0}
+    \end{gather*}
+    Por ser $X$ una parametrización podemos escribir % Variedad lineal
+    \begin{gather*}
+        T_pS = T_{X(0,0)}S = \cc{L} \{X_u(0,0), X_v(0,0)\} = \cc{L}\{(1,0,f_u(0,0)), (0,1,f_v(0,0))\} = \{z=0\}
+    \end{gather*}
+    Por tanto, necesariamente
+    \begin{gather*}
+        \boxed{f_u(0,0) = 0 \qquad f_v(0,0) = 0}
+    \end{gather*}
+    Es decir, $(0,0)$ es un punto crítico de $f$. Queremos saber ahora si este punto es máximo o mínimo por lo que pasaremos a estudiar el Hessiano (aquí es donde entra la geometría). Escribiendo
+    \begin{gather*}
+        X_u(0,0) = (1,0,0)\qquad X_v(0,0) = (0,1,0) \Rightarrow N^X(0,0)=(0,0,1)
+    \end{gather*} 
+    Para poder seguir trabajando vamos a suponer que $N^X$ es el normal interior (el razonamiento sería análogo para el exterior). Calculamos
+    \begin{gather*}
+        \sigma_p = \sigma_{(0,0,0)} = \sigma_{X(0,0)} = 
+        \begin{pmatrix}
+            e & f\\
+            f & g
+        \end{pmatrix} (0,0)
+    \end{gather*}
+    donde
+    \begin{gather*}
+        e = \langle X_{uu}, N^X \rangle = \langle (0,0,f_{uu}), N^X \rangle \quad \Rightarrow \quad e(0,0) = \langle(0,0, f_{uu}(0,0)), (0,0,1)\rangle = f_{uu}(0,0)\\
+        f = \langle X_{uv}, N^X \rangle = \langle (0,0,f_{uv}), N^X \rangle \quad \Rightarrow \quad e(0,0) = \langle(0,0, f_{uv}(0,0)), (0,0,1)\rangle = f_{uv}(0,0)\\
+        g = \langle X_{vv}, N^X \rangle = \langle (0,0,f_{vv}), N^X \rangle \quad \Rightarrow \quad e(0,0) = \langle(0,0, f_{vv}(0,0)), (0,0,1)\rangle = f_{vv}(0,0)\\
+    \end{gather*}
+    por lo que 
+    \begin{gather*}
+        \sigma_p = 
+        \begin{pmatrix}
+            f_{uu}(0,0) & f_{uv}(0,0)\\
+            f_{uv}(0,0) & f_{vv}(0,0)
+        \end{pmatrix} (0,0) = (Hess(f))(0,0) > 0
+    \end{gather*}
+    Donde afirmamos que el Hessiano es definido positivo por ser $S$ un ovaloide. Por tanto la función $f$ presenta en $(0,0)$ un mínimo local aislado. Consideramos la función altura $h_p:\bb{R}^3 \to \bb{R}$, que podemos escribir para cierto $a\in \bb{R}^3$ como
+    \begin{gather*}
+        h_p(a) = h_{(0,0,0)}(a) = h_{X(0,0)}(a) = \langle a-X(0,0), N^X(0,0)\rangle = \langle a, (0,0,1) \rangle = a_3
+    \end{gather*}
+    Por tanto, su restricción $h_p : W\cap S \to \bb{R}$ vendrá dada por
+    \begin{gather*}
+        h_p(X(u,v)) = X^3(u,v) = f(u,v)
+    \end{gather*}
+    Podemos afirmar que $h_p$ tiene un mínimo local aislado en $p$ donde
+    \begin{gather*}
+        h_p(p) = \langle p-p, N_p \rangle = 0
+    \end{gather*}
+    Esto nos dice que para cada $p\in S$ existe un $V$ entorno de $p$ en $\bb{R}^3$ de forma que
+    \begin{gather*}
+        h_p(a)\geq 0 \qquad \forall a \in V\cap S
+    \end{gather*}
+    Además, tenemos que $h_p(a)=0$ si y solo si $a=p$. Como consecuencia tenemos que si tomamos un $a\in V\cap \overline{\Omega}$, entonces
+    \begin{gather*}
+        h_p(a) \geq 0
+    \end{gather*}
+    y se dará la igualdad si y solo si $a=p$. donde diremos que $\Omega$ es el supergrafo (el conjunto que queda por encima del grafo). Relacionando este razonamiento con la función soporte tenemos que si $a\in V \cap \overline{\Omega}$, entonces se tiene que 
+    \begin{gather*}
+        s_a(p) = \langle a-p, N_p\rangle h_p \leq 0
+    \end{gather*}
+    Y además se dará la igualdad si y solo si $a=p$. Todo esto equivale a 
+    \begin{gather*}
+        V\cap \overline{\Omega} \subset A^+_pS
+    \end{gather*}
+    donde $A_pS$ es el \textbf{plano afín} a $S$ en el punto $p$ y $A^+_pS$ denota el \textbf{semiespacio} determinado por $A_pS$ y $N_p$.\\
+
+    Esto se puede enunciar como que el plano tangente está fuera de la superficie.
+\end{observacion}
 
