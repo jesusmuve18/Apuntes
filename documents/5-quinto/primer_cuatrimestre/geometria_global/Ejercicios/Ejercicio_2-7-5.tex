@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{nicefrac}
+
+% Macro usada en los apuntes
+\newcommand{\bb}[1]{\mathbb{#1}}
+
+% Entornos
+\theoremstyle{definition}
+\newtheorem*{ejercicio}{Ejercicio 2.7.5}
+\newtheorem*{observacion}{Observación}
+\newenvironment{solucion}
+    {\begin{proof}[Solución]}
+    {\end{proof}}
+
+\title{\textbf{Ejercicio de clase de Geometría Global de Curvas y Superficies}}
+\author{Jesús Muñoz Velasco}
+\date{}
+
+\begin{document}
+    \maketitle
+
+    \begin{ejercicio}
+        Probar que todos los elipsoides son ovaloides.
+
+        \begin{solucion}
+            Recordemos que un ovaloide es una superficie compacta, conexa y con $K>0$. Sea
+            \begin{gather*}
+                E = \{x\in \bb{R}^3 \ : \ F(x)=0\}, \qquad F(x) = xAx^t + 2\langle b,x\rangle + c
+            \end{gather*}
+            un elipsoide, donde $A\in M_3(\bb{R})$ es simétrica y definida, $b\in \bb{R}^3$ y $c\in \bb{R}$, escribiendo los vectores como filas. Podríamos $F$ por $-F$ si fuera necesario y el conjunto $E$ no varía por lo que podemos suponer que $A$ es definida positiva.\\
+
+            Como $A$ es definida, es invertible, y además $A^{-1}$ es simétrica. Queremos completar cuadrados por lo que tomamos $h\in \bb{R}^3$ y tenemos
+            \begin{align*}
+                (x+h)A(x+h)^t
+                &= (x+h)A(x^t+h^t) = \\
+                &= xAx^t + xAh^t + hAx^t + hAh^t = \\
+                &= xAx^t + 2\langle hA,x\rangle + hAh^t
+            \end{align*}
+            Donde hemos usado que $xAh^t\in \bb{R}$ por lo que al ser un escalar se tiene que
+            \begin{gather*}
+                xAh^t = (xAh^t)^t = hA^tx^t = hAx^t = \langle hA, x\rangle
+            \end{gather*}
+            Para poder sustituir esta expresión en $F$ imponemos $hA = b$ por lo que $h=bA^{-1}$. Reescribimos la identidad anterior para este valor de $h$
+            \begin{gather*}
+                (x+bA^{-1})A(x+bA^{-1})^t = xAx^t + 2\langle b,x\rangle + bA^{-1}b^{t}
+            \end{gather*}
+            Despejando $xAx^t + 2\langle b,x\rangle$ y sustituyendo en la expresión de $F$ obtenemos
+            \begin{gather*}
+                F(x) = (x+bA^{-1})A(x+bA^{-1})^t - \left(bA^{-1}b^t - c\right) \qquad \forall x\in \bb{R}^3
+            \end{gather*}
+            A la vista de esta expresión, llamamos
+            \begin{gather*}
+                x_0 = -bA^{-1}, \qquad r = bA^{-1}b^t - c
+            \end{gather*}
+            con lo que queda
+            \begin{gather*}
+                F(x) = (x-x_0)A(x-x_0)^t - r \qquad \forall x\in \bb{R}^3
+            \end{gather*}
+            Como $A$ es definida positiva y $E$ es una superficie (luego no es vacío ni un solo punto), ha de ser $r>0$.\\
+
+            \noindent
+            Veamos ahora que $K$ no se anula, lo que bastaría para saber que es positiva en todo punto (en ejemplos anteriores probamos que siempre existía un punto con curvatura positiva, luego al ser continua y no anularse necesariamente tiene que ser positiva en todo punto). Consideramos $p\in E$, y tenemos que $p\neq x_0$, ya que si se diera la igualdad tendríamos $F(x_0)=-r\neq 0$, lo cual es una clara contradicción. Luego $\nabla F(p) = 2(p-x_0)A \neq 0$, y se tiene que
+            \begin{gather*}
+                T_pE = \{v\in \bb{R}^3 \ : \ (p-x_0)Av^t = 0\}, \qquad N(p) = \frac{(p-x_0)A}{|(p-x_0)A|}
+            \end{gather*}
+            donde $N$ es una aplicación de Gauss de $E$. Derivando, para cada $v\in T_pE$,
+            \begin{gather*}
+                (dN)_p(v) = \frac{vA}{|(p-x_0)A|} + \mu\, (p-x_0)A
+            \end{gather*}
+            para cierto $\mu\in \bb{R}$. Supongamos que $(dN)_p(v)=0$. Entonces existe $\lambda\in \bb{R}$ tal que $vA = \lambda (p-x_0)A$ y, por ser $A$ invertible, $v = \lambda(p-x_0)$. Como $v$ es tangente a $E$ en $p$,
+            \begin{gather*}
+                0 = (p-x_0)Av^t = \lambda\, (p-x_0)A(p-x_0)^t = \lambda r
+            \end{gather*}
+            donde en la última igualdad hemos usado que $F(p)=0$. Como $r\neq 0$, ha de ser $\lambda=0$ y, por tanto, $v=0$. Así, $(dN)_p:T_pE \to T_pE$ es inyectiva, luego
+            \begin{gather*}
+                K(p) = \det (dN)_p \neq 0 \qquad \forall p\in E
+            \end{gather*}
+
+            \noindent
+            Llegamos a que la función $K:E\to \bb{R}$ es continua, no se anula y $E$ es conexa, luego $K$ tiene signo constante. Además, por ser $E$ compacta, existe $p_0\in E$ con $K(p_0)>0$. En consecuencia,
+            \begin{gather*}
+                K(p)>0 \qquad \forall p\in E
+            \end{gather*}
+            y $E$ es un ovaloide.
+        \end{solucion}
+    \end{ejercicio}
+\end{document}
+
+
+Recordemos que un ovaloide es una superficie compacta, conexa y con $K>0$. Sea
+        \begin{gather*}
+            E = \{x\in \bb{R}^3 \ : \ F(x)=0\}, \qquad F(x) = xAx^t + 2\langle b,x\rangle + c
+        \end{gather*}
+        un elipsoide, donde $A\in M_3(\bb{R})$ es simétrica y definida, $b\in \bb{R}^3$ y $c\in \bb{R}$, escribiendo los vectores como filas. Podríamos $F$ por $-F$ si fuera necesario y el conjunto $E$ no varía por lo que podemos suponer que $A$ es definida positiva.\\
+
+        Como $A$ es definida, es invertible, y además $A^{-1}$ es simétrica. Queremos completar cuadrados por lo que tomamos $h\in \bb{R}^3$ y tenemos
+        \begin{align*}
+            (x+h)A(x+h)^t
+            &= (x+h)A(x^t+h^t) = \\
+            &= xAx^t + xAh^t + hAx^t + hAh^t = \\
+            &= xAx^t + 2\langle hA,x\rangle + hAh^t
+        \end{align*}
+        Donde hemos usado que $xAh^t\in \bb{R}$ por lo que al ser un escalar se tiene que
+        \begin{gather*}
+            xAh^t = (xAh^t)^t = hA^tx^t = hAx^t = \langle hA, x\rangle
+        \end{gather*}
+        Para poder sustituir esta expresión en $F$ imponemos $hA = b$ por lo que $h=bA^{-1}$. Reescribimos la identidad anterior para este valor de $h$
+        \begin{gather*}
+            (x+bA^{-1})A(x+bA^{-1})^t = xAx^t + 2\langle b,x\rangle + bA^{-1}b^{t}
+        \end{gather*}
+        Despejando $xAx^t + 2\langle b,x\rangle$ y sustituyendo en la expresión de $F$ obtenemos
+        \begin{gather*}
+            F(x) = (x+bA^{-1})A(x+bA^{-1})^t - \left(bA^{-1}b^t - c\right) \qquad \forall x\in \bb{R}^3
+        \end{gather*}
+        A la vista de esta expresión, llamamos
+        \begin{gather*}
+            x_0 = -bA^{-1}, \qquad r = bA^{-1}b^t - c
+        \end{gather*}
+        con lo que queda
+        \begin{gather*}
+            F(x) = (x-x_0)A(x-x_0)^t - r \qquad \forall x\in \bb{R}^3
+        \end{gather*}
