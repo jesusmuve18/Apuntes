@@ -1918,7 +1918,7 @@ A la aplicación $p\in S \mapsto \langle p-a, N(p) \rangle\in \bb{R}$ se le llam
     \begin{enumerate}
         \item $V_p \cap \overline{\Omega} \subset A_p^+S$ y $V_p\cap \overline{\Omega} \cap A_pS = \{p\}$ donde $A_p^+S$ es el semiespacio determinado por el plano tangente afín $A_pS$, definido por 
         \begin{gather*}
-            A_p = p + \langle T_pS \rangle
+            A_pS = p + \langle T_pS \rangle
         \end{gather*}
         orientado según el normal interior $N_p$.
 
@@ -1934,6 +1934,8 @@ A la aplicación $p\in S \mapsto \langle p-a, N(p) \rangle\in \bb{R}$ se le llam
 
                 % Superficie
                 \filldraw[thick, draw=blue, fill=blue!20] (-0.5,1.5) parabola bend (0.5,-0.5) (1.5,1.5);
+                \filldraw[thick, draw=blue, fill=blue!20, dashed] (0.5,1.5) ellipse (1 and 0.25);   % Borde
+                \node[blue] at (1.75,1) {$S$};
 
                 % Punto p
                 \fill[red] (0.5, -0.5) circle (1.5pt) node[right] {\ \ $p$};
@@ -1941,8 +1943,7 @@ A la aplicación $p\in S \mapsto \langle p-a, N(p) \rangle\in \bb{R}$ se le llam
                 % Normal interior
                 \draw[->, magenta, thick] (0.5, -0.5) -- (0.5, 1) node[right]{$N_p$};
 
-                % Borde
-                \filldraw[thick, draw=blue, fill=blue!20, dashed] (0.5,1.5) ellipse (1 and 0.25);
+                
                 
             \end{tikzpicture}
         \end{figure}
@@ -1957,14 +1958,14 @@ Vamos a definir ahora
 \begin{gather*}
     A=\{(x,y)\in \Omega\times \Omega\ : \ [x,y]\subset \Omega\} \subset \Omega\times \Omega
 \end{gather*}
-Si tuviéramos que $A=\Omega\times \Omega$ tendríamos que $\Omega$ es convexo. Vamos a suponer que no se da la igualdad. Sabemos que $A\neq \emptyset$ ya que $\delta \subset A$ debido a que 
+Si tuviéramos que $A=\Omega\times \Omega$ tendríamos que $\Omega$ es convexo. Vamos a suponer que no se da la igualdad. Sabemos que $A\neq \emptyset$ ya que $\Delta \subset A$ debido a que 
 \begin{gather*}
     \forall x\in \Omega \quad [x,x]=\{x\}\subset \Omega
 \end{gather*}
-Por tanto $A$ es un subconjunto no trivial de $\Omega\times \Omega$ y $\Omega\times\Omega$ es conexo (por ser producto de conexos). Por tanto $Fr(A)\neq \emptyset$ (ya que en caso contrario tendríamos $\overline{A}\supset A \supset \mathring{A}$ y se darían todas las igualdades). Tomamos entonces $(x_0, y_0)\in Fr(A)\subset \Omega\times\Omega$ y consideramos los distintos casos que se dan:
+Por tanto $A$ es un subconjunto no trivial de $\Omega\times \Omega$ y $\Omega\times\Omega$ es conexo (por ser producto de conexos). Por tanto $Fr(A)\neq \emptyset$ (ya que en caso contrario tendríamos $\overline{A}\supset A \supset \mathring{A}$ y se darían todas las igualdades). Tomamos entonces $(x_0, y_0)\in Fr(A)\subset \Omega\times\Omega$ y vamos a extraer ciertas conclusiones de los siguientes hechos que sabemos:
 
 \begin{enumerate}[label=\alph*) ]
-    \item $\exists (x_n, y_n)\in A$ tal que $(x_n, y_n)\to(x_0, y_0)$. En este caso tendríamos que $[x_n, y_n]\subset \Omega$ lo que nos diría que $[x_0, y_0]\subset \overline{\Omega}$. Imagimemos que $[x_0, y_0]\cap S = \emptyset$ y en tal caso tenemos que $[x_0, y_0]\subset \Omega$. Como $\Omega$ es abierto existirá un $R$ rectángulo abierto paralelo a $[x_0, y_0]$ de forma que
+    \item Sabemos que $\exists (x_n, y_n)\in A$ tal que $(x_n, y_n)\to(x_0, y_0)$. En este caso tendríamos que $[x_n, y_n]\subset \Omega$ lo que nos diría que $[x_0, y_0]\subset \overline{\Omega}$. Imagimemos que $[x_0, y_0]\cap S = \emptyset$ y en tal caso tenemos que $[x_0, y_0]\subset \Omega$. Como $\Omega$ es abierto existirá un $R$ rectángulo abierto paralelo a $[x_0, y_0]$ de forma que
     \begin{gather*}
         [x_0, y_0]\subset R\subset \Omega
     \end{gather*}
@@ -1972,14 +1973,8 @@ Por tanto $A$ es un subconjunto no trivial de $\Omega\times \Omega$ y $\Omega\ti
     \begin{gather*}
         [x_0, y_0]\cap S \neq \emptyset
     \end{gather*}
-    Elegimos ahora $p\in [x_0, y_0]\cap S$ y por transversalidad tendríamos que 
-    \begin{gather*}
-        [x_0, y_0]\subset A_pS
-    \end{gather*}
-    Pero $[x_0, y_0]$ contiene puntos tan cerca de $p$ como se quiera y distintos a $p$. Sin embargo, sabemos que existe un entorno abierto $V_p$ de $p$ en $\bb{R}^3$ tal que $A_pS$ está fuera de $V_p\cap \overline{\Omega}$ lo cual nos lleva a contradicción.
     
-
-    \item $\exists (x_n', y_n')\notin A$ tal que $(x_n', y_n')\to(x_0, y_0)$. Veamos que en este caso tendríamos que $x_0\neq y_0$. Para ello suponemos que no, es decir, que $x_0=y_0$. En este caso tendríamos que existe un $r>0$ tal que $B(x_0, r)\subset \Omega$. Por la convergencia sabemos que
+    \item Sabemos que $\exists (x_n', y_n')\notin A$ tal que $(x_n', y_n')\to(x_0, y_0)$. Veamos que en este caso tendríamos que $x_0\neq y_0$. Para ello suponemos que no, es decir, que $x_0=y_0$. En este caso tendríamos que existe un $r>0$ tal que $B(x_0, r)\subset \Omega$. Por la convergencia sabemos que
     \begin{gather*}
         \exists N\in \bb{N}\ : \ n\geq N \Rightarrow x_n', y_n'\in B(x_0, r)
     \end{gather*}
@@ -1992,6 +1987,12 @@ Por tanto $A$ es un subconjunto no trivial de $\Omega\times \Omega$ y $\Omega\ti
         x_0\neq y_0
     \end{gather*}
 \end{enumerate}
+
+Por tanto tenemos que $[x_0, y_0]\cap S \neq \emptyset$ y que además el segmento $[x_0, y_0]$ no es trivial. Esto nos permite elegir ahora $p\in [x_0, y_0]\cap S$ y por transversalidad tendríamos que 
+\begin{gather*}
+    [x_0, y_0]\subset A_pS
+\end{gather*}
+Pero $[x_0, y_0]$ contiene puntos tan cerca de $p$ como se quiera y distintos a $p$. Sin embargo, sabemos que existe un entorno abierto $V_p$ de $p$ en $\bb{R}^3$ tal que $A_pS$ está fuera de $V_p\cap \overline{\Omega}$ lo cual nos lleva a contradicción.
 Por tanto $A=\Omega\times \Omega$ si y solo si $\Omega$ es convexo.\\
 
 Como consecuencia se puede extraer que
