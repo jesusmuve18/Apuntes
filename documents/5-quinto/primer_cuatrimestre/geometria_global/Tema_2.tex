@@ -2101,3 +2101,92 @@ Como además $S$ es compacta, demostramos en Curvas y Superficies que $S$ necesa
 \begin{teo}[Teorema de Hilbert-Liebmann]
     Sea $S$ compacta, conexa y con curvatura de Gauss $K$ constante, entonces $K$ es una esfera.
 \end{teo}
+
+%TODO: Copiar contenido de las últimas clases
+AQUÍ FALTA EL TEMARIO DE LOS DÍAS 16 y 17 de DICIEMBRE (ya se subirán)
+
+Tenemos $p\in S$ fijo por lo que 
+\begin{align*}
+    \int_{0}^{a} \chi_A (p,t) Jac(F) (p,t) dt &= 
+    \int_{0}^{\frac{1}{\kappa_2(p)}} |Jac(F)|(p,t) dt = 
+    \int_0^{\frac{1}{\kappa_2(p)}} |(1-t\kappa_1(p))|\ |1-t\kappa_2(p)| dt =
+\end{align*}
+Ahora teniendo en cuenta que
+\begin{gather*}
+    t \leq \frac{1}{\kappa_2(p)} \Rightarrow \kappa_2(p)t\leq 1\qquad 0 \leq 1 - t\kappa_2(p) \leq 1 - t \kappa_1(p)
+\end{gather*}
+podemos quitar los valores absolutos. Además sabemos que $K_p \leq H_p^2$ de forma que
+\begin{align*}
+    \int_{0}^{a} \chi_A (p,t) Jac(F) (p,t) dt &= 
+    \int_0^{\frac{1}{\kappa_2(p)}} |(1-t\kappa_1(p))|\ |1-t\kappa_2(p)| dt =\\
+    &=
+    \int_{0}^{\frac{1}{\kappa_2(p)}} (1-2tH_p + t^2K_p) dt \leq
+    \int_{0}^{\frac{1}{\kappa_2(p)}} (1-2tH_p + t^2H_p^2) dt = \\
+    &= 
+    \int_{0}^{\frac{1}{\kappa_2(p)}} (1-tH_p)^2 dt
+\end{align*}
+Ahora buscamos dejar esta expresión solo en función de $H$ (no de $H_p$). Recordamos que $0\leq H_p\leq \kappa_2(p)$ y si las invertimos tenemos
+\begin{gather*}
+    \frac{1}{\kappa_2(p)} \leq \frac{1}{H_p}
+\end{gather*}
+Por lo que podemos reescribir la desigualdad anterior como
+\begin{align*}
+    \int_0^a \chi_A|Jac(F)| &\leq 
+    \int_{0}^{\frac{1}{\kappa_2(p)}} (1-tH_p)^2 dt \leq 
+    \frac{0}{\frac{1}{H_p}} (1-tH_p)^2 dt = \left[ - \frac{(1-tH_p)^3}{3H_p} \right]^{\frac{1}{H_p}}_0 = \\
+    &= \frac{1}{3H_p}
+\end{align*}
+De esta forma recuperamos la expresión que teníamos y llegamos a que 
+\begin{gather*}
+    vol(\Omega) = \int_S \left( \int_0^a \chi_A(p,t) |Jac(F)|(p,t) dt \right) dp \leq \int_S \frac{1}{3H_p} dp
+\end{gather*}
+Esta desigualdad tiene nombre propio y la sintetizaremos en el siguiente teorema.
+
+\begin{teo}[Desigualdad de Heintze-Karcher]
+    Si $S$ es una superficie compacta y conexa tal que su curvatura media $H$ no cambia de signo, entonces $H>0$ respecto del normal interior y se tiene
+    \begin{gather*}
+        3\ vol(\Omega) \leq \int_S \frac{1}{H}
+    \end{gather*}
+    y la igualdad se dará si y solo si $S$ es una esfera.
+\end{teo}
+
+\begin{observacion}
+    En el cálculo anterior nos ha faltado ver la otra implicación del caso en que se verifica la igualdad. Veamos que si tomamos $S=S^2(a, R)$ con $R>0$ tendremos que
+    \begin{gather*}
+        \Omega = B^2(a, R) \qquad vol(\Omega) \frac{4}{3} \pi R^3
+    \end{gather*}
+    Entonces $3\ vol(\Omega) = 4 \pi R^3$ y 
+    \begin{gather*}
+        \int_{S^2(a, R)} \frac{1}{H} = \int_{S^2(a, R)} R = R \cdot 4\pi R^2 = 4 \pi R^3
+    \end{gather*}
+    por lo que se verifica la igualdad.
+\end{observacion}
+
+\begin{teo}[Teorema de Alexandrov]
+    Si $S$ es compacta y conexa con curvatura media $H=cte$, entonces $S$ es una esfera.
+    \begin{proof}
+        Supongamos que $H=c>0$ respecto del normal interior. La primera fórmula de Minkowski nos dice que 
+        \begin{gather*}
+            0 = \int (q+Hs_a) = A(S) + c \int s_a = A(S) -3c\ vol(\Omega)
+        \end{gather*}
+        Usando la desigualdad de Heinze-Karcher llegamos a que
+        \begin{gather*}
+            3\ vol(\Omega) \leq \int_S \frac{1}{H} = \int_S \frac{1}{c} = \frac{A(S)}{c}
+        \end{gather*}
+        De esta forma la primera fórmula de Minkowski nos dice que se da la igualdad por lo que necesariamente $S$ es una esfera.
+    \end{proof}
+\end{teo}
+
+\begin{teo}[Teorema de Gauss-Bonnet]
+    Si $S$ es una superficie compacta y conexa, entonces existe\footnote{En la notación de la asignatura consideramos $0\in \bb{N}$} un $g(S)\in \bb{N}$ tal que 
+    \begin{gather*}
+        \int_S K = 4\pi(1-g(S))
+    \end{gather*}
+    Además, si $S^1$ y $S^2$ son superficies homeomorfas (en particular difeomorfas) entonces
+    \begin{gather*}
+        g(S_1) = g(S_2)
+    \end{gather*}
+    (diremos que $g(S)$ es el \textbf{género} de $S$ y el intuitivamente el número de ``agujeros'' que deja $S$).
+\end{teo}
+
+% TODO: Hacer dibujos de ovaloide pocho con g=0, de un toro con g=1 y de un 2-toro con g=2 (cogerlos de topo 2)
