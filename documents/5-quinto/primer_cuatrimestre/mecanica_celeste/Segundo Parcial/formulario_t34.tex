@@ -1,0 +1,199 @@
+\documentclass[8pt,a4paper]{extarticle}
+\usepackage{fontspec}
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+% \babelfont{rm}{Noto Sans}
+
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[margin=0.55cm]{geometry}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+
+\newcommand{\sen}{\operatorname{sen}}
+\newcommand{\arcsen}{\operatorname{arcsen}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+% Compactar fórmulas
+\everydisplay{\abovedisplayskip=5pt\belowdisplayskip=5pt\abovedisplayshortskip=5pt\belowdisplayshortskip=5pt}
+
+% Cajas de sección (mismo estilo que formulario_t12.tex)
+\newtcolorbox{bx}[1]{enhanced,colback=white,colframe=blue!55!black,boxrule=0.5pt,
+  arc=2pt,left=2.5pt,right=2.5pt,top=3.5pt,bottom=1.5pt,
+  title={\footnotesize\bfseries #1},fonttitle=\bfseries,coltitle=white,colbacktitle=blue!55!black,
+  toptitle=0.5pt,bottomtitle=0.5pt,attach boxed title to top left={yshift=-1.8mm,xshift=2mm},
+  boxed title style={arc=2pt,boxrule=0pt}}
+\newtcolorbox{key}{colback=yellow!12,colframe=orange!70!black,boxrule=0.5pt,arc=2pt,
+  left=2pt,right=2pt,top=1pt,bottom=1pt}
+\newtcolorbox{pinkbox}{colback=magenta!6,colframe=magenta!70!black,boxrule=0.4pt,arc=2pt,
+  left=2pt,right=2pt,top=1pt,bottom=1pt}
+
+\begin{document}
+\centerline{\normalsize\textbf{Formulario de Mecánica Celeste (Temas 3 y 4)}}
+\vspace{2pt}
+
+%================= TEMA 3: DOS CUERPOS =================
+\begin{bx}{Tema 3: Dos cuerpos y repaso de fuerzas centrales}
+\begin{minipage}[t]{0.55\linewidth}
+\vspace{0pt}
+\textbf{Ecuaciones y centro de masas}
+\[\begin{cases}
+m_1\ddot x=\dfrac{Gm_1m_2}{|y-x|^3}(y-x),\\[3pt]
+m_2\ddot y=\dfrac{Gm_1m_2}{|y-x|^3}(x-y),
+\end{cases}
+\quad
+C(t)=\frac{m_1x+m_2y}{m_1+m_2}=\alpha+\beta t,\ \begin{smallmatrix}\alpha=C(0)\\ \beta=\dot C(0)\end{smallmatrix}\]
+\[C\equiv 0 \Rightarrow y=-\frac{m_1}{m_2}x \qquad (m=m_1=m_2 \Rightarrow \mu=\tfrac{Gm}{4})\]
+\[\begin{cases}
+\ddot x=-\mu_x\dfrac{x}{|x|^3}, & \mu_x=\dfrac{Gm_2^3}{(m_1+m_2)^2},\\[3pt]
+\ddot y=-\mu_y\dfrac{y}{|y|^3}, & \mu_y=\dfrac{Gm_1^3}{(m_1+m_2)^2},
+\end{cases}
+\quad c_x=x\wedge\dot x,\ h=\frac12|\dot x|^2-\frac{\mu}{|x|}\]
+\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.43\linewidth}
+\vspace{0pt}
+\begin{key}
+\vspace{-2pt}
+\[e=\frac1\mu(\dot x\wedge c)-\frac{x}{|x|};\qquad \varepsilon=|e|\]
+\[h=\frac{|\dot{x}|^2}{2} - \frac{\mu}{|x|}=cte\]
+\[k=\frac{|c|^2}{\mu};\qquad \mu^2(\varepsilon^2-1)=2h|c|^2\]
+\[|x|+\langle e,x\rangle=k,\qquad |y|+\langle -e,y\rangle=\frac{m_1}{m_2}k\]
+\[r=\frac{k}{1+\varepsilon\cos(\theta-\omega)},\qquad V_{\text{areolar}}=\frac{|c|}{2}\]
+\vspace{-2pt}
+\end{key}
+\vspace{2pt}
+\textbf{Campo central:} $\ddot x=f(|x|)\dfrac{x}{|x|}$,\ $h=\dfrac12|\dot x|^2-U(|x|)$,\ $U(r)=\int_1^r f(s)\,ds$
+\end{minipage}
+\end{bx}
+
+\vspace{1.5pt}
+
+%================= ELEMENTOS DE LA CÓNICA =================
+\begin{bx}{Elementos de la cónica}
+\begin{center}
+    \renewcommand{\arraystretch}{1.05}
+    \setlength{\tabcolsep}{2.5pt}
+    \newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+    \begin{tabular}{|C{0.32\linewidth}|C{0.32\linewidth}|C{0.32\linewidth}|}
+        \hline
+        \textbf{Elipse} ($|e| < 1$) & \textbf{Hipérbola} ($|e| > 1$) & \textbf{Parábola} ($|e| = 1$)\\ 
+        \hline
+        \begin{tikzpicture}[scale=0.6]
+            \draw[thick] (0,0) ellipse (2.2 and 1.3);
+            \draw[gray!50] (-2.5,0)--(2.6,0); \draw[gray!50] (0,-1.5)--(0,1.5);
+            \draw[blue,-{Stealth[length=2mm]},very thick] (1.77,0)--node[midway,above]{\scriptsize$e$}(2.9,0);
+            \fill (-2.2,0) circle (1.5pt) node[above left]{\scriptsize$A$};
+            \fill (2.2,0) circle (1.5pt) node[below right]{\scriptsize$P$};
+            \fill (0,1.3) circle (1.5pt) node[above right]{\scriptsize$B$};
+            \fill (0,0) circle (1.5pt) node[below right]{\scriptsize$C$};
+            \fill (-1.77,0) circle (1.5pt) node[below]{\scriptsize$F$};
+            \fill (1.77,0) circle (1.5pt) node[below]{\scriptsize$O$};
+            \coordinate (Q) at (1.262,1.065); \fill (Q) circle (1.5pt);
+            \draw[magenta] (-1.77,0)--(Q) node[midway,above left]{\scriptsize$d_2$};
+            \draw[magenta] (Q)--(1.77,0) node[midway,left]{\scriptsize$d_1$};
+        \end{tikzpicture}%
+        \par{\color{magenta}$d_2+d_1=d$}
+        &
+        \begin{tikzpicture}[scale=0.6]
+            \useasboundingbox (-2.3,-1.4) rectangle (2.3,1.5);
+            \draw[domain=-1.1:1.1,smooth,variable=\t, thick] plot ({1.2*cosh(\t)},{1.2*sinh(\t)});
+            \draw[dashed,domain=-1.1:1.1,smooth,variable=\t, thick] plot ({-1.2*cosh(\t)},{1.2*sinh(\t)});
+            \draw[gray!50] (-2.2,0)--(2.2,0); \draw[gray!50] (0,-1.4)--(0,1.4);
+            \draw[blue,-{Stealth[length=2mm]},very thick] (1.9,0)--node[midway,above]{\scriptsize$e$}(1.0,0);
+            \fill (-1.9,0) circle (1.5pt) node[below]{\scriptsize$F$};
+            \fill (1.9,0) circle (1.5pt) node[below]{\scriptsize$O$};
+            \fill (-1.2,0) circle (1.5pt) node[below right]{\scriptsize$A$};
+            \fill (1.2,0) circle (1.5pt) node[below left]{\scriptsize$P$};
+            \coordinate (Q) at ({1.2*cosh(0.8)},{1.2*sinh(0.8)}); \fill (Q) circle (1.5pt);
+            \draw[magenta] (-1.9,0)--(Q) node[midway,above left]{\scriptsize$d_2$};
+            \draw[magenta] (Q)--(1.9,0) node[midway,right]{\scriptsize$d_1$};
+        \end{tikzpicture}\par{\color{magenta}$d_2-d_1=d$}
+        &
+        \begin{tikzpicture}[scale=0.6]
+            \begin{scope}[rotate=90]
+            \draw[domain=-1.9:1.9,smooth,variable=\t, thick] plot ({\t*\t/3.2-0.8},{\t});
+            \draw[gray!50] (-1.5,-2.0)--(-1.5,2.0) node[left]{\scriptsize$L$};
+            \fill (0,0) circle (1.5pt);
+            \draw[blue,-{Stealth[length=2mm]},very thick] (0,0)--node[midway,right]{\scriptsize$e$}(-0.9,0);
+            \coordinate (Q) at (0,1.4); \fill (Q) circle (1.5pt);
+            \draw[magenta] (Q)--node[midway,below]{\scriptsize$d_2$}(0,0);
+            \draw[magenta] (Q)--node[midway,left]{\scriptsize$d_1$}(-1.5,1.4);
+            \end{scope}
+            \node[above left] at (0,0) {\scriptsize$O$};
+        \end{tikzpicture}%
+        \par{\color{magenta}$d_1=d_2=d$}\ \ $L:\langle x,v\rangle+d=0$ \\ 
+        \hline
+        $|OP|=\dfrac{k}{1+\varepsilon},\quad |OA|=\dfrac{k}{1-\varepsilon}$\newline
+        $a=\dfrac{k}{1-\varepsilon^2}=-\dfrac{\mu}{2h},\quad b=a\sqrt{1-\varepsilon^2}$\newline
+        $|OC|=a\varepsilon,\quad \text{Área}=\pi ab$\newline
+        $T=\dfrac{2\pi a^{3/2}}{\sqrt\mu},\quad v^2=\mu\left(\dfrac2r-\dfrac1a\right)$\newline
+        {\color{magenta}$k=\dfrac{c^2-|F|^2}{2d},\quad e=-\dfrac1d F$}
+        &
+        $r_{\min}=\dfrac{k}{1+\varepsilon},\quad a=\dfrac{k}{\varepsilon^2-1}=\dfrac{\mu}{2h}$\newline
+        $b=a\sqrt{\varepsilon^2-1}=\dfrac{|c|}{\sqrt{2h}}$\newline
+        $v_\infty=\sqrt{2h},\quad v^2=\mu\left(\dfrac2r+\dfrac1a\right)$\newline
+        Asíntotas: $\cos(\theta-\omega)=-\tfrac1\varepsilon$, $\delta=2\arcsen(\tfrac1\varepsilon)$\newline
+        {\color{magenta}$e=\dfrac1d A,\quad k=\dfrac{|A|^2-d^2}{2d}$}
+        &
+        $r_{\min}=\dfrac{k}{2},\quad v^2=\dfrac{2\mu}{r}$\newline
+        {\color{magenta}$k=d,\quad e=-v$}\newline
+        \textbf{Circunferencia:} $v^2=\dfrac{\mu}{r}$\newline
+        \textbf{Repulsiva:} $\langle e,x\rangle-|x|=k$, $r_{\min}=\dfrac{k}{\varepsilon-1}$ \\ 
+        \hline
+    \end{tabular}
+\end{center}
+\end{bx}
+
+\vspace{1.5pt}
+
+%================= TEMA 4: N CUERPOS Y RESTRINGIDO =================
+\begin{bx}{Tema 4: Problema de los $n$ cuerpos y Problema restringido circular}
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{Problema de los $n$ cuerpos}
+\[m_i\ddot r_i=\sum_{j\neq i}\frac{Gm_im_j}{|r_i-r_j|^3}(r_j-r_i)=-\frac{\partial V}{\partial r_i}=F_i\]
+\[V=-\sum_{i<j}\frac{Gm_im_j}{|r_i-r_j|},\quad T=\frac12\sum m_i|\dot r_i|^2,\quad h=T+V=cte\]
+\[\langle \nabla f(x),x\rangle=pf(x)\ \ (\text{Euler; } V: p=-1),\quad c=\sum m_i(r_i\wedge\dot r_i)\]
+\[I=\frac12\sum m_i|r_i|^2;\qquad \ddot I=2T+V=T+h=2h-V\]
+\[C=\sum \frac{m_i}{M}r_i=\alpha+\beta t,\ \ M=\sum m_i \ \Rightarrow\ \sum m_i\dot r_i=M\dot C=M\beta\]
+
+\vspace{1pt}
+\textbf{Teorema y desigualdad de Sundman}
+\[|c|^2\le 4IT;\qquad |c|^2\le 4I(\ddot I-h)\]
+\[\ddot\varphi\ge \alpha+\frac{\beta}{\varphi} \ \Rightarrow\ \tfrac12\dot\varphi^2-\alpha\varphi-\beta\ln\varphi \le \tfrac12\dot\varphi(t_0)^2-\alpha\varphi(t_0)-\beta\ln\varphi(t_0)\]
+\centerline{\scriptsize (con $\varphi=I,\ \alpha=h,\ \beta=|c|^2/4$)}
+
+\vspace{1pt}
+\textbf{Soluciones circulares de Lagrange (3 cuerpos)}
+\[r_i(t)=R[\omega t]z_i,\quad \sum m_iz_i=0,\quad |z_i-z_j|=d,\quad |\omega|=\sqrt{\frac{GM}{d^3}}\]
+\[\dot r_i(0)=\omega Jz_i;\quad J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad R[\theta]=\begin{pmatrix}\cos\theta&-\sen\theta\\\sen\theta&\cos\theta\end{pmatrix}\]
+\textbf{Masas iguales:} $\omega^2=\dfrac{3Gm}{d^3},\qquad m=\dfrac{\omega^2 d^3}{3G}$
+\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\textbf{Problema restringido circular} \hfill ($|\omega|=1,\ G=1$)
+\[m_1=1-\mu,\ \ m_2=\mu,\ \ \mu\in(0,\tfrac12];\ \ P_1=(-\mu,0),\ \ P_2=(1-\mu,0)\]
+\[\ddot r_3=\frac{1-\mu}{|R[t]P_1-r_3|^3}(R[t]P_1-r_3)+\frac{\mu}{|R[t]P_2-r_3|^3}(R[t]P_2-r_3)\]
+\[r_3=R[t]z,\quad \dot R=RJ,\quad \ddot R=-R,\quad \dot r_3=R[t](Jz+\dot z)\]
+
+\begin{key}
+\[\ddot z+2J\dot z=\nabla\Phi(z)=z+\frac{1-\mu}{|P_1-z|^3}(P_1-z)+\frac{\mu}{|P_2-z|^3}(P_2-z)\]
+\[\Phi(z)=\frac12|z|^2+\frac{1-\mu}{|P_1-z|}+\frac{\mu}{|P_2-z|}+\frac12\mu(1-\mu)\]
+\[J=2\Phi(z)-|\dot z|^2,\qquad R(c)=\{z:\Phi(z)\ge c\}\]
+\end{key}
+
+\[2\Phi=(1-\mu)\!\left(\rho_1^2+\frac{2}{\rho_1}\right)+\mu\!\left(\rho_2^2+\frac{2}{\rho_2}\right),\quad \rho_i=|z-P_i|\]
+\[\rho^2+\frac2\rho\ge 3 \Rightarrow \Phi\ge\frac32;\quad C=\Phi(z_0)-\frac{|\dot z_0|^2}{2}\ (\dot z_0=0\Rightarrow C=\Phi(z_0))\]
+\[L_{4,5}=\left(\frac12-\mu,\ \pm\frac{\sqrt3}{2}\right),\qquad \Phi(L_4)=\frac32,\qquad J(L_4)=3\]
+
+\vspace{1.5pt}
+\hrule
+\vspace{1.5pt}
+\textbf{Notas rápidas:} $\mu=\dfrac{m_2}{m_1+m_2}$ (masas $5:1 \Rightarrow \mu=\tfrac16$),\quad $c(0)=x(0)\wedge\dot x(0)$\\[1.5pt]
+\textbf{Kepler masas iguales:} $h=\dfrac12|\dot x_0|^2-\dfrac{GM}{4|x_0|}$
+\end{minipage}
+\end{bx}
+\end{document}
